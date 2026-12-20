@@ -1,0 +1,24 @@
+# 키·인증
+.env
+.env.*
+*token*.json
+client_secret*.json
+
+# 만들어지는 파일
+__pycache__/
+*.pyc
+node_modules/
+*.log
+/영상/
+tts_tool/output/
+tts_tool/scripts/
+코드/engine/AI시험/
+
+# 공개하지 않는 자료 (기사 전문·설문 원응답)
+설계/*_기사.txt
+설계/_이전/
+기록/평가기사_스냅샷*/
+기록/블라인드_응답/
+기록/추천/
+기록/유튜브/
+기록/UI설정.json

@@ -1,0 +1,248 @@
+{
+ "만든_시각": "2026-11-22T19:41:52",
+ "규칙_버전": {
+  "학습규칙": "v1",
+  "레퍼런스": "v5",
+  "스타일규칙": "489ccb9a",
+  "동결": true
+ },
+ "규칙_버전_이름": "학습 v1 · 레퍼런스 v5 · 스타일 489ccb9a (동결)",
+ "모델": {
+  "설계": "claude-opus-5-5",
+  "검사": "claude-sonnet-5-5",
+  "호출_설정": {
+   "effort": "high",
+   "max_tokens": 64000,
+   "출력": "json_schema",
+   "cache": "ephemeral"
+  },
+  "자동_수정_최대": 2,
+  "전부LLM_스키마_재요청_최대": 2
+ },
+ "목소리": {
+  "숫자 강조": {
+   "name": "서현",
+   "voice_id": "tc_69f2e455ea79fd197aa0476f",
+   "emotion_preset": "normal",
+   "emotion_intensity": 1.0,
+   "audio_pitch": 0
+  },
+  "찬반": {
+   "name": "서현",
+   "voice_id": "tc_69f2e455ea79fd197aa0476f",
+   "emotion_preset": "normal",
+   "emotion_intensity": 1.0,
+   "audio_pitch": 0
+  },
+  "원인·결과": {
+   "name": "강일",
+   "voice_id": "tc_68d4b115f0486108a7eefb37",
+   "emotion_preset": "normal",
+   "emotion_intensity": 1.0,
+   "audio_pitch": -1
+  }
+ },
+ "오퍼스_예시_영상": {
+  "최저임금": "1ace56ab904e214584deeee7d6a0a789219a77cedc998ee89ecd5f4747ce1092",
+  "건강보험": "d60ae0b82aceb728d02b33cc744c069829795cf9a6713d8e26ffda43531c87c2",
+  "고령빈곤": "0ff37ef903a7aefcd468bf1a08521f407a63569f0dd99fb73a73666846fb9bd1",
+  "삼시하교": "30e4118f7b6bf3a43db79d798378211a47c55d75fe004a777a9d4c24cbd81db9",
+  "월세난": "85bb39c12e67a7eda3d80fd8c04909b9c6ed6e6fa3ce330d7c7e90d9a53c1531"
+ },
+ "시스템_프롬프트_sha256": {
+  "선택적": "8f16901fb61c8c06e62332829ea8673e96af4ba3d99efeb2a819fa73284f5950",
+  "전부LLM": "6006a1ca06712b171ed039a8b65518668db9ef3e236e84be484ccf28904c84f5"
+ },
+ "스키마_sha256": {
+  "선택적_화면": "09fa9df12b67ee5811d45ccbe33a3910d027133e22d36edfe31aa01931845122",
+  "전부LLM": "30e4b739667887219318ef2a1eb3e6c66750df434db2eb7379b93742686f32a6"
+ },
+ "아이콘": {
+  "개수": 83,
+  "sha256": "ac52866b031aa16e40bf10797a1686a4452c1fa89a714864d51d909bcc9cf737"
+ },
+ "파일": {
+  "코드/engine/plan.py": {
+   "묶음": "엔진",
+   "sha256": "9853df2265af1f9262c180c877a0c77fa6e2f0be75163eaffc00e7b7fc10dd52"
+  },
+  "코드/engine/ai.py": {
+   "묶음": "엔진",
+   "sha256": "cf11283f3742d8394cbeedff4880454459080562c23ffe3591053485343f5317"
+  },
+  "코드/engine/factcheck.py": {
+   "묶음": "엔진",
+   "sha256": "13de93f4aef0cef70f327ebffa14ae4aa690a2b2c6fa4b07db34745cd9717e75"
+  },
+  "코드/engine/checks.py": {
+   "묶음": "엔진",
+   "sha256": "6ff0449bfa0f6ea1e8462a879c668e3da10e4a82a01b07b91e3f7f1c48edb704"
+  },
+  "코드/engine/build.py": {
+   "묶음": "엔진",
+   "sha256": "70d0de0a9d46c1e441de640ed2b79848f52418cc32c601af91996d12e0cef28e"
+  },
+  "코드/engine/layouts.py": {
+   "묶음": "엔진",
+   "sha256": "e098db30c9547e8fa9e5fbc9483c72762908d584a1d76e075452914e5554e17a"
+  },
+  "코드/engine/run.py": {
+   "묶음": "엔진",
+   "sha256": "15a9c8c6065def95199e29c74b3bcd385ab637854de3e41d1dad6190e55f1d60"
+  },
+  "코드/engine/feedback.py": {
+   "묶음": "엔진",
+   "sha256": "568c7b57d20622a0977f52247ba28d8fab6e6334273d47b74116edb7c6e35945"
+  },
+  "코드/engine/rulever.py": {
+   "묶음": "엔진",
+   "sha256": "8f150cb21c57a212f0d432cd767d056518c8f1c2669a122c29f73c384aba1c22"
+  },
+  "코드/engine/refs.py": {
+   "묶음": "엔진",
+   "sha256": "448636a0940d4ba2bb56aa913a4ae51af5508d12a2842ea8ee4f7d4568c5c4d5"
+  },
+  "코드/engine/blind.py": {
+   "묶음": "엔진",
+   "sha256": "a82330f6caa4f09401b184b8735a77aef58eda9add851d365b30ae683bbb2c80"
+  },
+  "코드/engine/manifest.py": {
+   "묶음": "엔진",
+   "sha256": "dc2d0a7d66b9b8e50eb423b874285310ea880aeab0a59fde30895dbeb2029388"
+  },
+  "코드/render_news2.py": {
+   "묶음": "엔진",
+   "sha256": "46d50a852c857d27b0c2dac2865a62170ff69f07c2d4b6f3bd4795e7eb8eae07"
+  },
+  "코드/render_news.py": {
+   "묶음": "엔진",
+   "sha256": "e66a47e04103b14f4b79e17dbdc42771a173b1087aef50d80ec8ce5e49daabb7"
+  },
+  "코드/news_audio.py": {
+   "묶음": "엔진",
+   "sha256": "39878dad38e110bf76a4db6dc17488e8f0999fbc28b2e8f9f180c0828264acfc"
+  },
+  "tts_tool/make_voice.py": {
+   "묶음": "엔진",
+   "sha256": "f01d8ffa593cca504cab3e8a8d6673a9c98a5bb27cb25b9e946a634d1b7802c7"
+  },
+  "문서/스타일_규칙_v2.md": {
+   "묶음": "규칙",
+   "sha256": "6441afafb4d61da1de355207a8dae9a25f4bb4e890512370674d9de39b424b18"
+  },
+  "문서/학습_규칙.md": {
+   "묶음": "규칙",
+   "sha256": "d20d40c04ae50bc8a4d6f1776453ee9b5e5cc55cbdc696ef80a67b4bfb7c89d5"
+  },
+  "코드/engine/규칙/학습규칙.json": {
+   "묶음": "규칙",
+   "sha256": "229c67935f9f67aee219d286c60be0ab2f21ecb3883eb51aff8a0b74b85c6fce"
+  },
+  "코드/engine/규칙/화면값.json": {
+   "묶음": "규칙",
+   "sha256": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a"
+  },
+  "코드/engine/규칙/후킹_레퍼런스.json": {
+   "묶음": "규칙",
+   "sha256": "beb28950220f1004d185ec88cb6eb2b7e9904cce7a3e4ca8a1ebfaf7b58691f8"
+  },
+  "코드/engine/지시문/장면설계.md": {
+   "묶음": "규칙",
+   "sha256": "c840de2390ae9cceb518da5ded218190c21df58e31420f56188691b426d57286"
+  },
+  "tts_tool/config.json": {
+   "묶음": "음성",
+   "sha256": "93f5bd9e1474f8c0ddb19362e000602c0cdbb7c4883b3ab6063dc131ebffec8b"
+  },
+  "tts_tool/발음사전.txt": {
+   "묶음": "음성",
+   "sha256": "1f81d4c4fec3d76f6e3884ffa07881841d9cb1229e08516405f57787b51da00a"
+  },
+  "tts_tool/발음_주의.txt": {
+   "묶음": "음성",
+   "sha256": "b0b75adbc10253ecc833bdf3f1935bb80e739cffddf02279df25718ad770d9a6"
+  },
+  "코드/ui/server.py": {
+   "묶음": "UI",
+   "sha256": "94d165d2222a1cbff0d1e63585d7e0ff59130b978125266435a740c2634ec135"
+  },
+  "코드/ui/index.html": {
+   "묶음": "UI",
+   "sha256": "db90ddd9e121dd3bc7d3cd6d1ea1541cff5618d90ed3c87bcc40746b6f847abe"
+  }
+ },
+ "평가_기사": {
+  "S1": {
+   "링크": "https://news.mtn.co.kr/article/2026111811133543445",
+   "제목": "3분기 가계빚 9.8조원 증가…증시 조정에 증가세 둔화",
+   "본문_글자": 1652,
+   "본문_sha256": "bc27101c2e66e7c1cf27c492978beea76c80afa5bd005cc4e43c0ada28e6dcc1"
+  },
+  "S2": {
+   "링크": "https://www.inews24.com/view/2027530",
+   "제목": "\"우리 사회 안전하다\" 38%로 늘었지만…불안 1순위 '범죄' 비중 22%로 커졌다",
+   "본문_글자": 1960,
+   "본문_sha256": "aaa8e012bdb86a43ddde962a1e93798dcd765a72c1e1221411f747c005bb25e6"
+  },
+  "S3": {
+   "링크": "https://economist.co.kr/article/view/ecn202611100040",
+   "제목": "“택배도 은행도 되는데 약은?”…5만개 편의점의 불편한 진실",
+   "본문_글자": 5455,
+   "본문_sha256": "cb5716fc5c89eaf9e415a619224a7abc8a1cf0f566509541e283f052a2e95e29"
+  },
+  "S4": {
+   "링크": "https://weekly.khan.co.kr/article/202611050942011",
+   "제목": "“게임 셧다운제 실패 잊었나”…청소년 SNS 규제 논란",
+   "본문_글자": 3789,
+   "본문_sha256": "eed764d8957b9dc9929e91d6ffb129fee46fd7b71d3c8062208baece8fda7ff9"
+  },
+  "S5": {
+   "링크": "https://biz.heraldcorp.com/article/10926810",
+   "제목": "한달새 반값으로 떨어진 배추…농민들은 “죽을맛” [푸드360]",
+   "본문_글자": 2108,
+   "본문_sha256": "d25748c786250d81dff0f2393842d5722b65d0ff7b76f0dd62db234a0a32b6e7"
+  },
+  "S6": {
+   "링크": "https://zdnet.co.kr/view/?no=20261116132831",
+   "제목": "전쟁과 물가에 꺾인 금, 반등을 막은 달러와 실질금리",
+   "본문_글자": 3035,
+   "본문_sha256": "f49624b36d3cde14743989800886d77288be8b41ad3ddc8ba9358b8688550f5a"
+  },
+  "E1": {
+   "링크": "https://www.famtimes.co.kr/news/articleView.html?idxno=705186",
+   "제목": "10월 방일 한국인 103만 명, 1~10월 929만 명 넘었다",
+   "본문_글자": 2241,
+   "본문_sha256": "088f0c2efe571cdd61dbeb20d0db9960162455596f24d0fc1f98dd4b945697ce"
+  },
+  "E2": {
+   "링크": "https://www.heraldk.com/article/2026011521454107033",
+   "제목": "“임금 깎이면 반대, 안 깎으면 찬성”… 주 4.5일제 ‘어쩌나’",
+   "본문_글자": 2747,
+   "본문_sha256": "d25c82ecde214fd99175109f51e194790880a14fbaa5ac107682ff970d566221"
+  },
+  "E3": {
+   "링크": "https://biz.heraldcorp.com/article/10935402",
+   "제목": "환율·유가 떨어지니…10월 수입물가 한달 만에 하락",
+   "본문_글자": 1555,
+   "본문_sha256": "7b65ad814d35e3b274fe933131b52d90bd433579cf7974da6931788e936b8f72"
+  },
+  "E4": {
+   "링크": "https://www.ksw-news.com/news/articleView.html?idxno=3061753",
+   "제목": "국가데이터처, 2026년 쌀 생산량조사 결과 발표... 350만 8천톤 기록",
+   "본문_글자": 329,
+   "본문_sha256": "17906b57da3b0a8f650d72d79bb1106b039586b25bd6f8c9336afe11bc1bf876"
+  },
+  "E5": {
+   "링크": "https://www.sidae.com/article/2026110314384479741",
+   "제목": "정년연장 논의 재개…\"청년 일자리 고려해 신중하게\"",
+   "본문_글자": 613,
+   "본문_sha256": "b0e587256bd952056b20bd7caac0447497f49173554a349101b07b0c66ba47ca"
+  },
+  "E6": {
+   "링크": "https://www.fnnews.com/news/202611191737567112",
+   "제목": "10월 생산자물가 0.1%↓... 석 달 만에 하락",
+   "본문_글자": 886,
+   "본문_sha256": "c3cf5c3afded5448e0f342e9bb95e843e798502db92ed08b8f56675136346c6c"
+  }
+ }
+}

@@ -1,0 +1,13 @@
+{
+  "name": "newshancut-app",
+  "version": "1.0.0",
+  "private": true,
+  "description": "뉴스한컷 UI 를 데스크톱 창으로 감싸는 Electron 껍데기",
+  "main": "main.js",
+  "scripts": {
+    "start": "electron ."
+  },
+  "devDependencies": {
+    "electron": "^30.5.1"
+  }
+}

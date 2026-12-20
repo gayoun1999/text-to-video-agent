@@ -1,0 +1,806 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>뉴스한컷 쇼츠 만들기</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;700;900&display=swap">
+<style>
+:root{--bg:#000000;--card:#0c0c0c;--line:#2b2b2b;--rule:#ffffff;--fg:#ffffff;--sub:#bdbdbd;--yellow:#ffe14d;--red:#ff5a5a;
+  --font:'Noto Sans KR','Malgun Gothic',system-ui,sans-serif;color-scheme:dark}
+*{box-sizing:border-box}
+html,body{overflow-x:clip}
+body{margin:0;background:var(--bg);color:var(--fg);font-family:var(--font);font-size:14px;line-height:1.5;padding:0 16px 60px}
+b,strong{font-weight:700}
+a{color:var(--yellow)}
+.wrap{max-width:1360px;margin:0 auto}
+:focus-visible{outline:2px solid var(--yellow);outline-offset:2px}
+button,input,select,textarea{font:inherit;color:inherit}
+
+.top{display:flex;align-items:center;gap:22px;flex-wrap:wrap;padding:18px 0 14px;margin-bottom:22px;border-bottom:2px solid var(--rule)}
+.logo{display:flex;align-items:center;gap:10px;margin:0}.logo img{height:58px;width:auto;display:block}
+.beta{border:1.5px solid var(--yellow);color:var(--yellow);font-size:11px;font-weight:700;padding:1px 9px;border-radius:99px;white-space:nowrap}
+.tabs{display:flex;gap:6px;align-self:stretch;align-items:stretch}
+.tabs button{border:0;border-bottom:3px solid transparent;background:none;padding:6px 10px;cursor:pointer;color:var(--sub);font-weight:700;font-size:15px}
+.tabs button:hover{color:var(--fg)}
+.tabs button.on{color:var(--fg);border-bottom-color:var(--yellow)}
+.sp{flex:1}
+
+.btn{padding:8px 14px;border:1.5px solid var(--line);background:transparent;color:var(--sub);border-radius:8px;cursor:pointer;white-space:nowrap;flex:none;font-weight:700}
+.btn:hover:not(:disabled){color:var(--fg);border-color:var(--fg)}
+.btn.on{border-color:var(--yellow);color:var(--yellow)}
+.btn:disabled,.go:disabled{opacity:.4;cursor:not-allowed}
+.go{padding:12px 24px;border:0;border-radius:10px;background:var(--yellow);color:#000;font-weight:900;cursor:pointer}
+.lnk{background:none;border:0;color:var(--sub);font-size:13px;font-weight:700;cursor:pointer;padding:0;text-decoration:underline;text-underline-offset:3px}
+.lnk:hover:not(:disabled){color:var(--fg)}
+.lnk:disabled{opacity:.4;cursor:not-allowed}
+.bar{font-size:12px;color:var(--sub);margin:-10px 0 14px}
+
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:26px 28px;margin-bottom:22px;min-width:0}
+.card h2{font-size:13px;font-weight:700;color:var(--sub);margin:0 0 16px;display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.hint{color:var(--sub);font-size:12px;font-weight:400}
+label.f{display:block;font-size:12px;font-weight:700;color:var(--sub);margin:16px 0 7px}
+
+.in,select,.set input,.set select,.set textarea{background:#000;border:1.5px solid var(--line);border-radius:10px;color:var(--fg)}
+.in{width:100%;padding:12px 14px}
+.in:focus,select:focus,.set input:focus,.set textarea:focus{outline:2px solid var(--yellow);outline-offset:0;border-color:transparent}
+.in:disabled{color:var(--sub)}
+.chips{display:flex;gap:8px;flex-wrap:wrap}
+.chip{padding:7px 16px;border:1.5px solid var(--line);border-radius:99px;background:transparent;color:var(--sub);cursor:pointer;font-weight:700}
+.chip:hover:not(:disabled){color:var(--fg)}
+.chip.on{border-color:var(--yellow);color:var(--yellow)}
+.chip:disabled{opacity:.4;cursor:not-allowed}
+.tg{display:flex;gap:10px;align-items:center;cursor:pointer;user-select:none;width:max-content;font-weight:700}
+.sw{width:38px;height:22px;border-radius:12px;background:var(--line);position:relative;display:inline-block;flex:none}
+.sw::after{content:"";position:absolute;left:3px;top:3px;width:16px;height:16px;border-radius:50%;background:var(--sub);transition:left .15s}
+.sw.on{background:var(--yellow)}.sw.on::after{left:19px;background:#000}
+.row{display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+.foot{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-top:16px}
+.tip{display:inline-grid;place-items:center;width:16px;height:16px;border-radius:50%;border:1px solid var(--line);font-size:10px;font-weight:700;color:var(--sub);cursor:help;position:relative;flex:none}
+.tip:hover::after,.tip:focus::after{content:attr(data-tip);position:absolute;left:50%;top:22px;transform:translateX(-50%);width:max-content;max-width:300px;background:var(--fg);color:#000;font-size:12px;line-height:1.5;padding:8px 10px;border-radius:8px;z-index:30;white-space:pre-line;font-weight:400;text-align:left}
+
+.stp{display:flex;min-width:720px}.stp>div{flex:1;text-align:center;position:relative}
+.stp>div::before{content:"";position:absolute;top:16px;left:-50%;width:100%;height:2px;background:var(--yellow)}
+.stp>div:first-child::before{display:none}
+.stp>div.skip::before{background:repeating-linear-gradient(90deg,var(--line) 0 6px,transparent 6px 10px)}
+.dot{position:relative;z-index:1;width:34px;height:34px;border-radius:50%;margin:0 auto 8px;background:#000;border:2px solid var(--line);color:var(--sub);display:grid;place-items:center;font-size:13px;font-weight:700}
+.done .dot{background:var(--yellow);border-color:var(--yellow);color:#000;font-weight:900}
+.now .dot{border-color:var(--yellow);color:var(--yellow)}
+.stop .dot{border-color:var(--red);color:var(--red)}.skip .dot{border-style:dashed}
+.stp .nm{font-size:12px;font-weight:700;padding:0 6px}.skip .nm{text-decoration:line-through;color:var(--sub)}
+.stp .tm{font-size:11px;color:var(--sub)}.stop .tm{color:var(--red)}
+.scroll{overflow-x:auto;max-width:100%}
+
+.cols2{display:grid;grid-template-columns:minmax(0,1fr) 360px;gap:22px;align-items:start}
+.colsL{display:grid;grid-template-columns:340px minmax(0,1fr);gap:22px;align-items:start}
+@media(max-width:980px){.cols2,.colsL{grid-template-columns:minmax(0,1fr)}}
+
+.tb{width:100%;border-collapse:collapse}.tb td,.tb th{padding:11px 8px;border-top:1px solid var(--line);vertical-align:top;text-align:left}
+.tb th{border-top:0;font-size:12px;color:var(--sub);font-weight:700}
+.tb .n{color:var(--sub);white-space:nowrap;font-size:12px;width:28px}.tb .lb{white-space:nowrap;width:110px}.tb .t{width:56px}
+.tb.subs .ro,.tb.subs textarea{font-weight:700}
+.tb textarea{width:100%;border:1.5px solid transparent;background:transparent;border-radius:8px;padding:4px 6px;margin:-4px -6px;resize:vertical;line-height:1.6}
+.tb textarea:hover{border-color:var(--line);background:#000}
+.tb textarea:focus{outline:2px solid var(--yellow);outline-offset:0;background:#000}
+.tb textarea.chg{border-color:var(--yellow);background:#000}
+.tb .ro{white-space:pre-line;line-height:1.6}.tb .wait{color:var(--sub);font-style:italic;font-weight:400}
+.pill{display:inline-block;border:1.5px solid var(--yellow);color:var(--yellow);font-size:11px;font-weight:700;padding:1px 9px;border-radius:99px;white-space:nowrap}
+.add{color:var(--yellow);font-weight:700}
+
+.alert{border-radius:12px;padding:12px 14px;border:1.5px solid var(--line);margin-bottom:14px;background:#000}
+.alert.err{border-color:var(--red)}
+.item{border-top:1px solid var(--line);padding:8px 0;font-size:13px}.item:first-of-type{border-top:0}
+.q{color:var(--sub);font-size:12px}
+.tag{border:1.5px solid var(--yellow);color:var(--yellow);font-size:11px;font-weight:700;padding:1px 9px;border-radius:99px;margin-right:6px;white-space:nowrap}
+.tag.e{background:var(--red);border-color:var(--red);color:#000}.tag.w{border-color:var(--red);color:var(--red)}.tag.o{border-color:var(--yellow);color:var(--yellow)}
+.okb{margin-left:6px;background:var(--yellow);color:#000;font-size:11px;font-weight:900;padding:1px 9px;border-radius:99px}
+.ngb{margin-left:6px;background:var(--red);color:#000;font-size:11px;font-weight:900;padding:1px 9px;border-radius:99px}
+.wtb{margin-left:6px;border:1px solid var(--line);color:var(--sub);font-size:11px;font-weight:700;padding:1px 8px;border-radius:99px}
+
+video{width:100%;aspect-ratio:9/16;max-height:640px;background:#000;border-radius:14px;display:block;border:1px solid var(--line)}
+.pv video{max-width:200px}
+.vcount{margin:0 4px 12px}
+.li{display:flex;gap:14px;padding:12px;margin-bottom:10px;border-radius:14px;cursor:pointer;background:var(--card);border:1px solid var(--line)}
+.li:hover{border-color:var(--sub)}.li.on{border-color:var(--yellow)}
+.li img{width:62px;height:110px;object-fit:cover;border-radius:8px;background:#000;flex:none}
+.li b{font-size:14px;font-weight:900;word-break:break-all;letter-spacing:-0.02em}.li .hint{margin-top:2px}
+.dots{display:flex;gap:4px;align-items:center;margin-top:8px}.dots i{width:7px;height:7px;border-radius:50%;background:var(--line)}.dots i.d{background:var(--yellow)}.dots i.s{background:transparent;border:1px dashed var(--line)}
+.tit{font-size:34px;font-weight:900;line-height:1.15;letter-spacing:-0.03em;margin:0 0 10px;word-break:keep-all}.tit .y{display:block;color:var(--yellow)}
+
+pre{margin:0;white-space:pre-wrap;word-break:break-word;font:12px/1.5 "Cascadia Mono",Consolas,"D2Coding",monospace}
+.log{background:#000;color:var(--fg);border:1px solid var(--line);border-radius:10px;padding:10px 12px;max-height:260px;overflow:auto;margin-top:10px}
+.log .err{color:var(--red)}.log .okl{color:var(--yellow)}.log .cmd{color:var(--sub)}
+table.lg{width:100%;border-collapse:collapse;font-size:12.5px}table.lg th,table.lg td{text-align:left;padding:7px 8px;border-top:1px solid var(--line);white-space:nowrap;vertical-align:top}table.lg th{color:var(--sub);font-weight:700;border-top:0}
+details>summary{cursor:pointer;color:var(--sub);font-size:13px;font-weight:700}
+.prop{border:1px solid var(--line);background:#000;border-radius:12px;padding:14px 16px;margin-top:12px}
+.prop .t{font-weight:700;margin:4px 0}
+.scope{font-size:11px;padding:1px 8px;border-radius:99px;font-weight:700;white-space:nowrap;border:1px solid var(--line);color:var(--sub)}
+.scope.rule{border-color:var(--yellow);color:var(--yellow)}.scope.wait{background:var(--yellow);border-color:var(--yellow);color:#000}
+.fx{font-size:11px;font-weight:900;padding:1px 8px;border-radius:99px;white-space:nowrap;border:1px solid var(--line);color:var(--sub)}
+.fx.ok{background:var(--yellow);border-color:var(--yellow);color:#000}.fx.wt{border-color:var(--yellow);color:var(--yellow)}.fx.ng{background:var(--red);border-color:var(--red);color:#000}
+.spin{display:inline-block;width:11px;height:11px;border:2px solid var(--line);border-top-color:var(--yellow);border-radius:50%;animation:s .8s linear infinite;vertical-align:-1px;margin-right:6px}
+@keyframes s{to{transform:rotate(360deg)}}
+dialog{border:1px solid var(--line);border-radius:16px;padding:22px 24px;width:min(520px,92vw);background:var(--card);color:var(--fg)}
+dialog::backdrop{background:rgba(0,0,0,.75)}dialog h2{font-size:18px;font-weight:900;letter-spacing:-0.03em;margin:0 0 8px}
+.set{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px}
+.set label{display:grid;gap:6px;font-size:12px;color:var(--sub);font-weight:700}
+.set input,.set select,.set textarea{padding:10px 12px;font-weight:400}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="top"><h1 class="logo"><img src="/logo.png" alt="뉴스한컷 쇼츠 만들기"><span class="beta">시험판</span></h1>
+    <div class="tabs"><button data-t="make" onclick="go('make')">새 영상 만들기</button><button data-t="videos" onclick="go('videos')">영상 목록</button><button data-t="recommend" onclick="go('recommend')">추천 뉴스</button></div>
+    <div class="sp"></div>
+    <button class="btn" data-t="rules" onclick="go('rules')">학습 규칙 <span id="ruleCount"></span></button>
+    <button class="btn" data-t="runs" onclick="go('runs')">실행 기록</button>
+    <button class="btn" data-t="settings" onclick="go('settings')">⚙ 설정</button>
+  </div>
+  <div id="bar"></div>
+  <div id="view"></div>
+</div>
+
+<dialog id="dlgConfirm"><h2 id="cfTitle"></h2><p id="cfBody" style="white-space:pre-line;margin:0 0 14px"></p>
+  <div class="row" style="justify-content:flex-end"><button class="btn" onclick="dlgConfirm.close('no')">취소</button><button class="go" id="cfOk" onclick="dlgConfirm.close('yes')">진행</button></div></dialog>
+<dialog id="dlgText" style="width:min(760px,94vw)"><h2 id="txTitle"></h2>
+  <pre id="txBody" style="max-height:60vh;overflow:auto;background:var(--bg);padding:10px;border-radius:6px"></pre>
+  <div class="row" style="justify-content:flex-end;margin-top:10px"><button class="btn" onclick="dlgText.close()">닫기</button></div></dialog>
+<audio id="player" hidden></audio>
+
+<script>
+const STEPS = ['AI 기사 읽기 및 대본 생성', '규칙 검사 · AI 대본 팩트 체크', 'AI 음성 생성', '장면 화면 구성', 'AI 화면 체크', '렌더링 중', '생성 완료'];
+const FIX_STEPS = ['수정사항 읽기 · 고치기', '검사 · 자동 재수정', '음성 다시 생성', '렌더링 중', '생성 완료'];   // 수정 반영 실행 (run.종류 === '수정')
+const isFix = r => !!(r && r.종류 === '수정'), stepsOf = r => isFix(r) ? FIX_STEPS : STEPS;
+const TYPE_LABEL = { '자동': '자동 추정', '숫자 강조': '숫자 강조형', '찬반': '찬반 이슈', '원인·결과': '원인·결과' };
+let S = { tab: 'make', st: null, R: null, cur: null, proj: null, job: null, since: 0, form: null, draft: null, editOpen: false, showLog: false, sub: 'rules', sel: null, det: null };
+const $ = s => document.querySelector(s);
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const tip = t => `<span class="tip" tabindex="0" data-tip="${esc(t)}" aria-label="${esc(t)}">?</span>`;
+const api = async (path, body) => {
+  const r = await fetch(path, body ? { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) } : {});
+  const j = await r.json().catch(() => ({ error: '응답을 읽지 못했어요' }));
+  if (!r.ok || j.error) throw new Error(j.error || r.statusText);
+  return j;
+};
+const fileUrl = (p, v) => '/file?path=' + encodeURIComponent(p) + (v ? '&v=' + v : '');
+const hm = iso => iso ? iso.slice(11, 16) : '';
+const dur = s => s == null || s === '' ? '' : s < 60 ? `${s}초` : `${Math.floor(s / 60)}분 ${s % 60}초`;
+const since = iso => Math.max(0, Math.round((Date.now() - new Date(iso).getTime()) / 1000));
+const condName = c => c === 'all_llm' ? '전부 LLM' : '선택적 LLM';
+const busy = () => !!(S.job && S.job.running);
+const pref = { get mode() { try { return localStorage.getItem('mode'); } catch (e) { return null; } }, set mode(v) { try { localStorage.setItem('mode', v); } catch (e) {} } };
+const modeNow = () => S.st && S.st.mode === 'mock' ? 'mock' : 'api';   // 2026-11-29 가연님: API 크레딧이 없어 구독 모드 다시 (⚙ 설정에서 고름, 서버 전체 설정 기록/UI설정.json)
+const modeBadge = () => modeNow() === 'mock'
+  ? `<span class="pill" style="border-color:var(--yellow);color:var(--yellow)">현재 모드: 구독 (Claude Code 가 대답)</span> <button class="lnk" onclick="go('settings')">바꾸기</button>`
+  : S.st.api_key
+  ? `<span class="pill" style="border-color:var(--yellow);color:var(--yellow)">현재 모드: API</span> <button class="lnk" onclick="go('settings')">바꾸기</button>`
+  : `<span class="pill" style="border-color:var(--red);color:var(--red)">API 연결 필요</span> <button class="lnk" onclick="go('settings')">키 넣기 · 구독 모드</button>`;
+
+function confirmBox(title, body, okText = '진행') {
+  $('#cfTitle').textContent = title; $('#cfBody').textContent = body; $('#cfOk').textContent = okText;
+  dlgConfirm.returnValue = ''; dlgConfirm.showModal();
+  return new Promise(res => dlgConfirm.addEventListener('close', () => res(dlgConfirm.returnValue === 'yes'), { once: true }));
+}
+async function showText(title, path) {
+  try { const j = await api('/api/text?path=' + encodeURIComponent(path)); $('#txTitle').textContent = title; $('#txBody').textContent = j.text; dlgText.showModal(); }
+  catch (e) { alert(e.message); }
+}
+
+// ── 상태 · 화면 전환 ────────────────────────────────────
+async function loadState() {
+  S.st = await api('/api/state');
+  try { S.R = await api('/api/rules'); const w = S.R.proposals.filter(r => r.status === '대기').length;
+    $('#ruleCount').innerHTML = (S.R.frozen ? '<span class="scope rule">동결</span>' : '') + (w ? ` <span class="scope wait">${w}</span>` : ''); } catch (e) {}
+  $('#bar').innerHTML = (S.st.api_key || S.st.mode === 'mock') && S.st.voice_key ? '' : `<div class="bar">${!S.st.api_key && S.st.mode !== 'mock' ? 'AI 키 없음 · API 연결 필요' : ''}${!S.st.api_key && S.st.mode !== 'mock' && !S.st.voice_key ? ' · ' : ''}${!S.st.voice_key ? '음성 키 없음' : ''} <button class="lnk" onclick="go('settings')">키 설정</button></div>`;
+  const j = S.st.job;
+  if (j.running && (!S.job || S.job.id !== j.id)) { S.job = { id: j.id, lines: [] }; S.since = 0; pollJob(); }
+}
+function go(tab, keepHash) {
+  S.tab = tab;
+  document.querySelectorAll('[data-t]').forEach(b => b.classList.toggle('on', b.dataset.t === tab));
+  if (!keepHash) location.hash = tab === 'make' && S.cur ? 'make/' + encodeURIComponent(S.cur) : tab === 'videos' && S.sel ? 'videos/' + encodeURIComponent(S.sel) : tab;
+  if (tab === 'make') renderMake(); else if (tab === 'videos') renderVideos(); else if (tab === 'runs') renderRuns(); else if (tab === 'recommend') renderRec();
+  else if (tab === 'settings') renderSettings(); else (S.sub === 'refs' ? renderRefs() : renderRules());
+}
+function refresh() { if (S.tab === 'make') renderMake(); else if (S.tab === 'videos') renderVideos(); }
+
+// ── 새 영상 만들기 (한 화면) ─────────────────────────────
+const FIXV = ['틀림', '근거없음'], VSHORT = { 맞음: '맞', 근거약함: '약', 근거없음: '없', 틀림: '틀', 해당없음: '해', 의도된과장: '과' };
+function blankForm() { return { articles: [{ link: '', title: '' }], name: '', hook: '', type: '자동', human: true, condition: 'selective', nameTouched: false }; }
+function formFrom(p) {
+  const i = p.input || {}, cond = (p.plan && p.plan.condition) || i.condition || (p.name.endsWith('_all_llm') ? 'all_llm' : 'selective');
+  const arts = (i.articles || []).filter(a => a.link).map(a => ({ link: a.link, title: a.title || '' }));
+  return { articles: arts.length ? arts : [{ link: '', title: '' }], name: p.name, hook: i.hook || (p.plan && p.plan.hook) || '', type: i.type || (p.plan && p.plan.type) || '자동',
+    human: i.human !== false, condition: cond, nameTouched: true, savedArticle: !!p.article.trim() };
+}
+async function openProject(name) {
+  S.cur = name; S.draft = null; S.editOpen = false;
+  S.proj = await api('/api/project?name=' + encodeURIComponent(name)); S.form = formFrom(S.proj); go('make');
+}
+function newProject() { S.cur = null; S.proj = null; S.form = blankForm(); S.draft = null; go('make'); }
+async function reloadProject() {
+  if (!S.cur) return;
+  S.proj = await api('/api/project?name=' + encodeURIComponent(S.cur));
+  if (S.tab === 'make') renderMake();
+}
+function renderMake() {
+  if (S.tab !== 'make') return;
+  if (!S.form) S.form = blankForm();
+  const p = S.proj;
+  let h = inputCard() + progressCard(p, S.cur) + (p ? alertsCard(p) : '');
+  const left = subsCard(p, true) + (p ? voiceCard(p) : ''), right = p ? videoCard(p) + feedbackCard(p) : '';
+  h += right ? `<div class="cols2"><div>${left}</div><div>${right}</div></div>` : left;
+  $('#view').innerHTML = h; paintLog();
+}
+function inputCard() {
+  const f = S.form, all = f.condition === 'all_llm', again = !!S.cur;
+  let h = `<div class="card"><div style="margin-bottom:10px">${modeBadge()}</div><h2>새 영상 만들기 ${again ?`<span class="hint">· 지금 작업: <b>${esc(S.cur)}</b> · <button class="lnk" onclick="newProject()">새로 입력</button></span>` : ''}</h2>
+    <label class="f">기사 링크 <span class="hint">· 여러 개를 넣으면 한 영상으로 만들어요${again && f.savedArticle ? ' · 비우면 저장된 기사를 그대로 써요' : ''}</span></label>`;
+  f.articles.forEach((a, i) => {
+    h += `<div class="row" style="margin-bottom:6px;flex-wrap:nowrap"><input class="in" autocomplete="off" value="${esc(a.link)}" placeholder="기사 링크를 붙여 넣으세요" aria-label="기사 ${i + 1} 링크" onchange="artLink(${i}, this.value)">
+      ${f.articles.length > 1 ? `<button class="lnk" onclick="delArt(${i})">빼기</button>` : ''}</div>${a.title ? `<div class="hint" style="margin:-2px 0 8px 4px">${esc(a.title)}</div>` : ''}`;
+  });
+  h += `<div><button class="btn" style="padding:4px 10px" onclick="addArt()">+ 기사 추가</button></div>
+    <label class="f">후킹 포인트 ${tip('도입부 큰 제목·첫 멘트에 살릴 포인트를 적어요. 예: "교사 99%가 반대", "또 동결된 이유". 큰 제목은 썸네일적 허용이라 완벽한 사실이 아니어도 돼요. 두 조건 모두에 똑같이 들어가요.')} <span class="hint">· 비워도 돼요</span></label>
+    <input class="in" autocomplete="off" value="${esc(f.hook || '')}" placeholder="예: 교사 99%가 반대 / 또 동결된 이유?" aria-label="후킹 포인트" oninput="S.form.hook=this.value">
+    <label class="f">유형 ${tip('자동 추정: AI 가 기사를 보고 고르고 이유를 적어요.\n직접 고르면 목소리가 그 유형 것으로 정해져요 (숫자 강조·찬반 = 서현, 원인·결과 = 강일).\n선택적 LLM 은 대본도 그 유형으로 써요. 전부 LLM 은 유형을 AI 에게 주지 않고 목소리만 그 유형 것을 써요.\n평가 때는 두 조건에 같은 유형을 골라 같은 목소리가 되게 해요.')}</label>
+    <div class="chips">${['자동', ...S.st.types].map(t => `<button class="chip ${f.type === t ? 'on' : ''}" onclick="S.form.type='${t}';renderMake()">${TYPE_LABEL[t] || t}</button>`).join('')}</div>
+    <label class="f">조건 ${tip('두 조건 모두 같은 요구사항(스타일 규칙·학습 규칙·후킹 포인트·레퍼런스)을 받아요.\n선택적 LLM: 단계를 나눠(대본 → 음성 → 화면) 코드 검사·팩트체크·자동 수정.\n전부 LLM: LLM 한 번에 전부, 검사는 기록만, ④⑤ 없음. 파일 이름 뒤에 _all_llm 이 붙어요.')}</label>
+    <div class="chips">${['selective', 'all_llm'].map(c => `<button class="chip ${f.condition === c ? 'on' : ''}" onclick="S.form.condition='${c}';renderMake()" ${again ? 'disabled' : ''}>${condName(c)}</button>`).join('')}</div>
+    <label class="f">파일 이름 <span class="hint">· 비우면 기사 제목으로 자동 제안</span></label>
+    <input class="in" autocomplete="off" style="max-width:320px" value="${esc(f.name)}" aria-label="파일 이름" oninput="nameInput(this)" ${again ? 'disabled' : ''}>
+    <div class="hint" id="nameMsg" style="margin-top:4px">${nameNote(f.name)}</div>
+    <label class="f">사람 확인 <span class="hint">· 켜면 그 단계에서 멈춰요 · 꺼짐 = 자동 통과</span></label>
+    <div class="tg" role="switch" tabindex="0" aria-checked="${f.human}" onclick="S.form.human=!S.form.human;renderMake()" onkeydown="if(event.key===' '||event.key==='Enter'){event.preventDefault();this.click()}"><i class="sw ${f.human ? 'on' : ''}"></i>자막 확인 ${f.human ? '켬' : '끔'} (음성 생성 전)</div>
+    <div class="row" style="margin-top:18px"><button class="go" onclick="startRun()" ${busy() ? 'disabled' : ''}>${again ? '처음부터 다시 생성' : '영상 생성'}</button>
+      <span class="hint">기사 읽기부터 영상까지 차례로 진행해요. 사람 확인을 켠 단계에서는 멈춰요.</span>
+      ${!again ? `<span class="sp"></span>${recentPick()}` : ''}</div></div>`;
+  return h;
+}
+// 파일 이름: 한글·영문·숫자·_ 만 (띄어쓰기·-·· 은 _ 로, 나머지 기호는 지움), 40자까지
+const cleanName = s => s.replace(/[\s\-·.]+/g, '_').replace(/[^0-9A-Za-z가-힣_]/g, '').replace(/_+/g, '_');
+const nameNote = s => !s ? '' : s.length > 40 ? `<span style="color:var(--red)">${s.length}자 — 40자까지만 돼요</span>` : '한글·영문·숫자·_ 만 (띄어쓰기는 _ 로 바뀌어요)';
+function nameInput(el) {
+  const v = cleanName(el.value);
+  if (v !== el.value) { const pos = el.selectionStart - (el.value.length - v.length); el.value = v; el.setSelectionRange(Math.max(0, pos), Math.max(0, pos)); }
+  S.form.name = v; S.form.nameTouched = true; $('#nameMsg').innerHTML = nameNote(v);
+}
+function recentPick() {
+  const rs = S.st.recent || []; if (!rs.length) return '';
+  return `<label class="hint">이어서 하기 <select onchange="if(this.value)openProject(this.value)" aria-label="이어서 할 작업" style="padding:4px 8px"><option value="">고르기</option>
+    ${rs.map(r => `<option value="${esc(r.name)}">${esc(r.name)}${r.run ? ' · ' + esc(r.run) : ''}</option>`).join('')}</select></label>`;
+}
+async function artLink(i, v) {
+  const a = S.form.articles[i]; a.link = v.trim(); a.title = '';
+  if (!/^https?:\/\//.test(a.link)) return renderMake();
+  try { const j = await api('/api/fetch', { url: a.link }); a.title = j.title || '(제목 없음)'; if (!S.cur && !S.form.nameTouched && i === 0) S.form.name = j.name; }
+  catch (e) { a.title = '⚠ ' + e.message; }
+  renderMake();
+}
+function addArt() { S.form.articles.push({ link: '', title: '' }); renderMake(); }
+function delArt(i) { S.form.articles.splice(i, 1); renderMake(); }
+async function startRun() {
+  const f = S.form, name = S.cur || cleanName(f.name.trim()), links = f.articles.map(a => a.link.trim()).filter(Boolean);
+  if (modeNow() === 'api' && !S.st.api_key) return alert('API 연결이 필요해요. 오른쪽 위 ⚙ 설정에서 AI 키를 넣거나 구독 모드로 바꿔 주세요.');
+  if (!name) return alert('파일 이름을 넣어 주세요 (링크를 넣으면 자동으로 제안돼요)');
+  if (!S.cur && (name.length > (f.condition === 'all_llm' ? 32 : 40))) return alert(`파일 이름이 너무 길어요 (${name.length}자). ${f.condition === 'all_llm' ? '전부 LLM 은 뒤에 _all_llm 이 붙어서 32자' : '40자'}까지 써 주세요.`);
+  if (links.some(l => !/^https?:\/\//.test(l))) return alert('https:// 로 시작하는 기사 링크만 넣어 주세요');
+  if (!links.length && !(S.cur && f.savedArticle)) return alert('기사 링크를 넣어 주세요');
+  const full = S.cur || (f.condition === 'all_llm' ? name + '_all_llm' : name);
+  if (!S.cur && S.st.names.includes(full) && !await confirmBox(`'${full}' 은(는) 이미 있어요`, '같은 이름으로 다시 만들까요? 이전 기사·설계는 설계\\_이전 에 보관돼요.', '다시 만들기')) return;
+  if (S.cur && S.proj && S.proj.plan && !await confirmBox('처음부터 다시 만들까요?', '지금 대본·설계는 설계\\_이전 에 보관돼요.\n새 대본이 지금과 다르면 음성·화면도 다시 만들어요.', '다시 만들기')) return;
+  if (!f.human && !await confirmBox('사람 확인 없이 끝까지 진행할까요?', '자막을 확인하지 않고 음성 → 렌더링까지 이어서 진행해요 (크레딧 사용).', '진행')) return;
+  try { const j = await api('/api/start', { name, links, hook: (f.hook || '').trim(), type: f.type, mode: modeNow(), human: f.human, condition: f.condition }); await loadState(); await openProject(j.name || full); }
+  catch (e) { alert(e.message); }
+}
+
+function stepState(run, plan, running) {
+  const st = (run && run.단계) || {}, stopped = run && /멈춤|틀림|사람 확인 필요|대기$|실패/.test(run.상태 || '') && !/자막 확인 대기/.test(run.상태);
+  const started = Object.keys(st).map(Number), last = started.length ? Math.max(...started) : 0;
+  const all = (run && run.조건 === 'all_llm') || (plan && plan.condition === 'all_llm'), fix = isFix(run);
+  return stepsOf(run).map((_, k) => {
+    const n = k + 1, v = st[n];
+    if (!fix && all && (n === 4 || n === 5)) return { cls: 'skip', tm: '건너뜀' };
+    if (fix && n === 3 && run.음성_건너뜀 && v && v.끝) return { cls: 'skip', tm: '건너뜀 · 음성 그대로' };
+    if (v && v.열림 && running) return { cls: 'now', tm: `${hm(v.시작)} · ${dur((v.초 || 0) + since(v.열림))}` };
+    if (v && stopped && n === last && !running) return { cls: 'stop', tm: `${hm(v.시작)} · 멈춤` };
+    if (v && v.끝) return { cls: 'done', tm: `${hm(v.시작)} · ${dur(v.초)}` };
+    if (n === 3 && run && run.상태 === '자막 확인 대기') return { cls: 'now', tm: '자막 확인 후' };
+    return { cls: '', tm: '' };
+  });
+}
+const stepsHtml = (ss, labels = STEPS) => `<div class="scroll"><div class="stp">${ss.map((s, k) => `<div class="${s.cls}"><div class="dot">${s.cls === 'done' ? '✓' : k + 1}</div><div class="nm">${labels[k]}</div><div class="tm">${s.tm || '&nbsp;'}</div></div>`).join('')}</div></div>`;
+// 수정 반영 실행: 수정사항마다 오퍼스가 어떻게 고쳤나 + 실제로 바뀐 칸
+const FIX_MARK = { 반영: ['✔', 'ok'], 일부: ['△', 'wt'], '못 함': ['✘', 'ng'] };
+function fixDetail(r, running) {
+  const gs = r.고침 || [], ch = r.바뀐곳 || [];
+  if (!gs.length) return `<div class="hint" style="margin-top:12px">${running ? '<span class="spin"></span> 오퍼스가 수정사항을 읽고 고치는 중이에요…' : '고친 내용 기록이 없어요.'}</div>`;
+  const scenes = [...new Set(ch.map(c => (c.match(/^(\d+)장면/) || [])[1]).filter(Boolean))];
+  return `<div style="margin-top:14px"><div class="hint" style="margin-bottom:6px">고치는 곳</div>${gs.map(g => { const [m, c] = FIX_MARK[g.result] || ['?', ''];
+      return `<div class="item"><span class="fx ${c}">${m} ${esc(g.result || '?')}</span> <span class="hint">${g.scene ? g.scene + '장면' : '전체'}</span> ${esc(g.text)}<div class="q">→ ${esc(g.how)}</div></div>`; }).join('')}
+    ${ch.length ? `<details style="margin-top:6px"><summary class="hint">바뀐 칸 ${ch.length}개${scenes.length ? ' · ' + scenes.map(s => s + '장면').join(', ') : ''}${r.음성_건너뜀 ? ' · 낭독문 그대로 (음성 다시 안 만듦)' : ''}</summary>
+      <div class="q" style="white-space:pre-wrap;font-size:12px">${ch.map(esc).join('\n')}</div></details>` : ''}</div>`;
+}
+function progressCard(p, name) {
+  const running = busy() && S.job.name === name, r = p && p.run, fix = isFix(r);
+  let h = `<div class="card"><h2>${fix ? '진행 · 수정 반영' : '진행'} ${r ? `<span class="hint">· ${esc(r.상태)}${r.총_초 ? ' · 총 ' + dur(r.총_초) : ''}</span>` : ''} ${tip(fix ? '수정사항을 반영해 영상을 다시 만드는 단계예요. 낭독문이 바뀌면 음성부터, 화면만 바뀌면 음성은 건너뛰고 렌더링해요.' : '단계마다 시작 시각 · 걸린 시간. 전부 LLM 은 ④⑤ 단계가 없어요. 자세한 기록은 실행 기록에 있어요.')}</h2>${stepsHtml(stepState(r, p && p.plan, running), stepsOf(r))}${fix ? fixDetail(r, running) : ''}`;
+  if (name && S.job && S.job.name === name) {
+    h += `<div style="margin-top:12px">${running ? '<span class="spin"></span>' : ''}<button class="lnk" onclick="S.showLog=!S.showLog;refresh()">${S.showLog ? '로그 닫기' : '로그 보기'}</button>
+      ${!running && S.job.code ? '<span class="hint"> · 멈춤 — 로그를 확인해 주세요</span>' : ''}</div>${S.showLog ? '<div class="log" id="log"><pre id="logpre"></pre></div>' : ''}`;
+  }
+  return h + '</div>';
+}
+function alertsCard(p) {
+  let h = '';
+  if (p.pending.length) h += `<div class="alert warn"><b>AI 대답을 기다리는 중</b> <span class="hint">· Claude Code 에게 “${esc(p.name)} ${esc(p.pending.map(x => x.step).join(', '))} 요청에 대답해 줘”라고 말한 뒤 [이어서 진행] 을 누르세요</span>
+      <div class="row" style="margin-top:6px"><button class="go" onclick="resumeJob('${esc(p.name)}')" ${busy() ? 'disabled' : ''}>이어서 진행</button>
+        ${p.pending.map(x => `<button class="lnk" onclick="showText('${esc(x.step)} 요청', '${esc(x.file)}')">${esc(x.step)} 요청 보기</button>`).join('')}</div></div>`;
+  if (p.dispute) h += `<div class="alert err"><b>교차 검증이 멈췄어요</b> <span class="hint">· ${esc(p.dispute.단계 || '')} 단계 · 누가 맞는지 정하거나 자막을 직접 고쳐 주세요</span>
+      ${(p.dispute.분쟁 || []).map(d => `<div class="item"><span class="tag e">틀림</span>${d.장면}장면 ${esc(d.종류)} <b>${esc(d.글)}</b>
+        <div class="q">소넷: ${esc(d.소넷)}</div><div class="q">오퍼스: ${esc(d.오퍼스)}</div><div class="q">소넷 재검토(${esc(d.final)}): ${esc(d.reason)}${d.evidence ? ` — 기사: “${esc(d.evidence)}”` : ''}</div></div>`).join('')}
+      <div class="row" style="margin-top:8px;justify-content:flex-end"><button class="btn" ${busy() ? 'disabled' : ''} onclick="resolve('오퍼스')">오퍼스가 맞음</button>
+        <button class="go" ${busy() ? 'disabled' : ''} onclick="resolve('소넷')">소넷이 맞음 (고치기)</button></div></div>`;
+  return h;
+}
+
+async function resumeJob(name) {   // 구독 모드: 대답 파일이 생긴 뒤 멈춘 작업을 같은 명령으로 다시 (처음부터가 아님)
+  try { await api('/api/resume', { name }); await loadState(); await reloadProject(); }
+  catch (e) { alert(e.message); }
+}
+
+// 자막 카드: 줄 번호 · 자막(직접 수정) · 구간 이름 · 시간
+function subsCard(p, editableView) {
+  const plan = p && p.plan, r = p && p.run, ck = p && p.check, running = p && busy() && S.job.name === p.name;
+  const head = `<h2>자막 <span class="hint">· ${editableView ? '고칠 곳은 직접 수정하세요' : '이 영상의 자막'}</span> ${tip('영상 아래에 나오는 자막이에요. 한 줄이 자막 한 줄. 고치면 그 장면의 음성 낭독문을 자막에서 다시 만들어요 (숫자 → 읽는 소리, 소수점 “쩜”). 문장 끝 마침표·물음표는 남겨 두세요 (화면에서는 마침표가 빠져요).' + (plan && plan.type_reason ? '\n\n유형 ' + plan.type + ': ' + plan.type_reason : ''))}</h2>`;
+  const tbl = rows => `<table class="tb subs"><tr><th>#</th><th>자막</th><th>구간</th><th class="t">시간</th></tr>${rows}</table>`;
+  if (!plan) {
+    const w = !p ? '' : p.pending.length ? 'AI 대답 대기' : running ? '생성 중…' : '';
+    return `<div class="card">${head}${tbl([1, 2, 3, 4, 5, 6].map(k => `<tr><td class="n">${k}</td><td class="wait">${w || '영상 생성을 누르면 여기에 자막이 나와요'}</td><td class="lb"></td><td class="n t">-</td></tr>`).join(''))}</div>`;
+  }
+  const hasSubs = plan.scenes.some(s => s.subs.length), all = plan.condition === 'all_llm';
+  const editable = editableView && (plan.phase === '대본' || S.editOpen) && !p.dispute && !running && hasSubs;
+  const orig = plan.scenes.map(s => (s.subs.length ? s.subs : [s.spoken]).join('\n'));
+  if (editableView && (!S.draft || S.draft.length !== plan.scenes.length)) S.draft = orig.slice();
+  const draft = editableView ? S.draft : orig, changed = editableView && draft.some((d, i) => d.trim() !== orig[i].trim());
+  const times = p.voice_view ? p.voice_view.scenes.map(s => s.start) : null;
+  let h = `<div class="card">${head}`;
+  if (ck && editableView) {
+    const bad = ck.오류.length || ck.지적.some(x => FIXV.includes(x.판정));
+    if (ck.오류.length || ck.지적.length || ck.주의.length) h += `<div class="alert ${bad ? 'err' : 'warn'}"><div class="hint" style="margin-bottom:4px">${bad ? '고쳐야 할 것이 있어요' : '확인해 볼 것'}${all && bad ? ' (전부 LLM: 기록만)' : ''}</div>
+        ${ck.오류.map(x => `<div class="item"><span class="tag e">오류</span>${esc(x)}</div>`).join('')}
+        ${ck.지적.map(x => `<div class="item"><span class="tag ${FIXV.includes(x.판정) ? 'e' : 'w'}">${FIXV.includes(x.판정) ? x.판정 : x.판정 === '의도된과장' ? '과장(허용)' : '주의'}</span>${x.장면}장면 “${esc(x.글)}” — ${esc(x.이유)}${x.근거 ? `<div class="q">기사: “${esc(x.근거)}”</div>` : ''}</div>`).join('')}
+        ${ck.주의.map(x => `<div class="item"><span class="tag w">주의</span>${esc(x)}</div>`).join('')}</div>`;
+    else h += `<div class="hint" style="margin:-6px 0 8px"><span class="tag o">통과</span>규칙 검사 · 팩트체크</div>`;
+  }
+  h += tbl(plan.scenes.map((s, i) => `<tr><td class="n">${i + 1}</td><td>${editable
+      ? `<textarea rows="${Math.max(1, draft[i].split('\n').length)}" aria-label="${i + 1}번 자막" class="${draft[i].trim() !== orig[i].trim() ? 'chg' : ''}" oninput="S.draft[${i}]=this.value;updEditBtns(this, ${i})">${esc(draft[i])}</textarea>`
+      : `<div class="ro">${esc(orig[i])}</div>`}</td><td class="lb">${s.role ? `<span class="pill">${esc(s.role)}</span>` : ''}</td><td class="n t">${times ? times[i].toFixed(1) + '초' : '-'}</td></tr>`).join(''));
+  if (!editableView) return h + `<div class="foot"><span></span><button class="lnk" onclick="openProject('${esc(p.name)}')">새 영상 만들기 탭에서 고치기</button></div></div>`;
+  const ready = plan.phase === '대본' && !p.dispute && (all || !(ck && ck.오류.length));
+  const wrongLeft = ck && ck.지적.some(x => FIXV.includes(x.판정));
+  h += `<div class="foot"><div class="row">`;
+  if (editable) h += `<button class="lnk" id="btnUndo" onclick="S.draft=null;renderMake()" ${changed ? '' : 'disabled'}>수정 내용 되돌리기</button>`;
+  if (plan.phase === '완성' && !S.editOpen && hasSubs) h += `<button class="lnk" onclick="S.editOpen=true;renderMake()" ${busy() ? 'disabled' : ''}>자막 고치기</button>`;
+  h += `<span class="hint">${r && r.사람_수정 ? `고친 횟수 ${r.사람_수정}회` : ''}${plan.phase === '대본' ? ` · 음성 약 ${p.voice.credits}크레딧` : ''}</span></div><div class="row">`;
+  if (editable) h += `<button class="${plan.phase === '대본' ? 'btn' : 'go'}" id="btnCheck" onclick="submitEdit()" ${busy() || !changed ? 'disabled' : ''}>자막 고쳐 다시 만들기</button>`;
+  if (plan.phase === '대본') h += `<button class="go" id="btnGo" onclick="continueRun(${!!wrongLeft})" ${busy() || !ready || changed ? 'disabled' : ''}>음성 생성 시작</button>`;
+  return h + '</div></div></div>';
+}
+function updEditBtns(ta, k) {
+  const orig = S.proj.plan.scenes.map(s => (s.subs.length ? s.subs : [s.spoken]).join('\n').trim());
+  if (ta) ta.classList.toggle('chg', ta.value.trim() !== orig[k]);
+  const changed = S.draft.some((d, i) => d.trim() !== orig[i]);
+  const bc = $('#btnCheck'), bg = $('#btnGo'), bu = $('#btnUndo');
+  if (bc) bc.disabled = busy() || !changed; if (bu) bu.disabled = !changed;
+  if (bg) bg.disabled = busy() || changed || !!S.proj.dispute || (S.proj.plan.condition !== 'all_llm' && !!(S.proj.check && S.proj.check.오류.length));
+}
+async function submitEdit() {
+  const p = S.proj;
+  if (p.plan.phase === '완성' && !await confirmBox('자막을 고쳐 다시 만들까요?', '고친 자막에서 음성 낭독문을 다시 만들고, 음성도 다시 만들어야 해서 크레딧을 다시 써요.\n(지금 설계는 설계\\_이전 에 보관)', '고치기')) return;
+  const scenes = S.draft.map(d => ({ subs: d.split('\n').map(x => x.trim()).filter(Boolean) }));
+  if (scenes.some(s => !s.subs.length)) return alert('자막이 빈 장면이 있어요');
+  try { await api('/api/script', { name: p.name, scenes }); S.editOpen = false; S.draft = null; await loadState(); await reloadProject(); } catch (e) { alert(e.message); }
+}
+async function continueRun(wrongLeft) {
+  const p = S.proj, all = p.plan.condition === 'all_llm';
+  if (wrongLeft && !await confirmBox('팩트체크 틀림이 남아 있어요', '소넷이 틀림으로 본 자막이 있어요. 그래도 음성을 만들까요?', '그래도 진행')) return;
+  if (!await confirmBox('음성 생성을 시작할까요?', `③ 음성 → ${all ? '' : '④ 화면 구성 → ⑤ 화면 체크 → '}⑥ 렌더링 → ⑦ 완료까지 이어서 진행해요.\n타입캐스트 크레딧 약 ${p.voice.credits} 를 써요.`, `시작 (${p.voice.credits}크레딧)`)) return;
+  try { await api('/api/continue', { name: p.name }); await loadState(); await reloadProject(); } catch (e) { alert(e.message); }
+}
+async function resolve(who) {
+  if (!await confirmBox(`${who}가 맞다고 정할까요?`, who === '오퍼스' ? '오퍼스 안을 그대로 쓰고 진행해요.' : '오퍼스가 소넷 지적대로 고친 뒤 진행해요.', '정하기')) return;
+  try { await api('/api/run', { name: S.proj.name, step: '확인', who }); await loadState(); await reloadProject(); } catch (e) { alert(e.message); }
+}
+
+// 음성 대본 카드: 실제 음성으로 읽은 글 (③ 이후, 읽기 전용)
+function voiceCard(p) {
+  const v = p.voice_view; if (!v) return '';
+  return `<div class="card"><h2>음성 대본 <span class="hint">· 읽기 전용 · 실제 음성으로 읽은 글</span>
+      ${tip('음성은 자막 그대로가 아니라 숫자를 소리 나는 대로 읽어요 (예: 2.8% → 이 쩜팔 퍼센트). 자막에 없는 말은 노랗게 표시돼요.')}</h2>
+    <table class="tb">${v.scenes.map((s, i) => `<tr><td class="n">${i + 1}</td><td><div class="ro">${s.words.map(w => w.extra ? `<span class="add">${esc(w.w)}</span>` : esc(w.w)).join(' ')}</div></td>
+      <td class="t" style="text-align:right"><button class="btn" style="padding:2px 10px" aria-label="${i + 1}번 듣기" onclick="playSeg('${esc(v.wav)}', ${v.v}, ${s.start}, ${s.end}, this)">▶</button></td></tr>`).join('')}</table>
+    <div class="hint" style="margin-top:10px">고치려면 자막을 고친 뒤 음성을 다시 생성하세요 (음성을 다시 만들면 크레딧을 다시 써요).</div></div>`;
+}
+let segTimer = null;
+function playSeg(wav, ver, a, b, btn) {
+  const pl = $('#player'), src = fileUrl(wav, ver);
+  document.querySelectorAll('button[aria-label$="듣기"]').forEach(x => x.textContent = '▶');
+  if (segTimer && btn.dataset.on === '1') { pl.pause(); clearInterval(segTimer); segTimer = null; btn.dataset.on = ''; return; }
+  if (pl.getAttribute('src') !== src) pl.setAttribute('src', src);
+  const go = () => { pl.currentTime = a; pl.play(); btn.textContent = '■'; btn.dataset.on = '1';
+    clearInterval(segTimer); segTimer = setInterval(() => { if (pl.currentTime >= b || pl.paused) { pl.pause(); clearInterval(segTimer); segTimer = null; btn.textContent = '▶'; btn.dataset.on = ''; } }, 50); };
+  if (pl.readyState >= 1) go(); else pl.addEventListener('loadedmetadata', go, { once: true });
+}
+
+// 완성 영상 카드
+function videoCard(p) {
+  const r = p.run, done = r && r.상태 === '완료', failed = r && r.렌더 === '실패';
+  if (!p.videos.length) return failed ? `<div class="card"><h2>완성 영상</h2><div class="alert err"><span class="tag e">실패</span>렌더할 수 없었어요: ${esc(r.실패_이유 || r.상태)}</div></div>` : '';
+  const file = (done && r.영상_파일) || p.videos[0].file, name = file.split('/').pop();
+  return `<div class="card"><h2>완성 영상</h2><video src="${fileUrl(file)}" controls playsinline preload="metadata"></video>
+    <div class="hint" style="margin-top:8px">${esc(name)}${done && r.영상_길이 ? ` · ${r.영상_길이}초` : ''}${done ? ` · 크레딧 ${r.크레딧}` : ''}</div>
+    <div class="row" style="margin-top:10px"><button class="btn" onclick="openFolder('${esc(file)}')">영상 폴더 열기</button>
+      ${p.blind_ready ? `<button class="lnk" onclick="makeBlind('${esc(p.name)}', '${esc(p.base)}')" ${busy() ? 'disabled' : ''}>블라인드 사본</button>${tip('두 조건 최신 영상을 조건 표시 없이 영상\\블라인드 에 A·B 로 복사해요. 매핑은 기록\\블라인드_매핑표.json 에만.')}` : ''}</div>
+    ${done ? `<div id="ytBox" style="margin-top:12px;border-top:1px solid var(--line);padding-top:12px">${ytHtml(file, p.name)}</div>` : ''}</div>`;
+}
+// ── 유튜브 비공개 업로드 (코드/도구/유튜브.py) — OK 누르면 올림, 수정 반영 영상은 자동 토글이 켜져 있으면 완성되자마자 ──
+const YT = {}; let ytTimer = null;
+function ytHtml(file, name) {
+  const y = YT[file];
+  if (!y) { ytLoad(file, name); return '<span class="hint">유튜브 상태 확인 중…</span>'; }
+  const r = y.record;
+  if (r && r.상태 === '완료') return `<span class="pill" style="border-color:var(--yellow);color:var(--yellow)">✔ 유튜브 비공개 업로드됨</span>
+    <a class="lnk" href="${esc(r.주소)}" target="_blank" rel="noopener">${esc(r.주소.replace('https://', ''))}</a> · <a class="lnk" href="${esc(r.스튜디오)}" target="_blank" rel="noopener">스튜디오에서 공개 전환 ↗</a>
+    <div class="hint" style="margin-top:4px">${esc(r.이유 || '')} · ${hm(r.끝)} · 제목: ${esc(r.제목)}</div>`;
+  if (r && r.상태 === '올리는 중') return `<span class="hint">유튜브에 비공개로 올리는 중… ${r.진행 || 0}%</span>`;
+  if (!y.connected) return `<span class="hint">유튜브 연결 전이에요 · <button class="lnk" onclick="go('settings')">⚙ 설정에서 연결</button></span>`;
+  return `${r && r.상태 === '실패' ? `<div class="alert err" style="margin-bottom:8px"><span class="tag e">업로드 실패</span>${esc(r.오류 || '')}</div>` : ''}
+    <div class="row"><button class="go" onclick="ytUpload('${esc(file)}', '${esc(name)}')">OK · 이대로 올리기</button>
+    <span class="hint">유튜브 '${esc(y.channel || '내 채널')}'에 <b>비공개</b>로 올려요. 고칠 게 있으면 아래 수정사항으로 반영한 뒤, 마음에 들 때 누르세요.</span></div>`;
+}
+async function ytLoad(file, name) {
+  try { YT[file] = await api('/api/youtube?file=' + encodeURIComponent(file)); } catch (e) { YT[file] = { connected: false, record: null }; }
+  const box = $('#ytBox'); if (box) box.innerHTML = ytHtml(file, name);
+  clearTimeout(ytTimer);
+  if (YT[file].record && YT[file].record.상태 === '올리는 중') ytTimer = setTimeout(() => { delete YT[file]; ytLoad(file, name); }, 2000);
+}
+async function ytUpload(file, name) {
+  if (!await confirmBox('유튜브에 비공개로 올릴까요?', '수정 없이 이 영상을 올려요. 공개 전환은 유튜브 스튜디오에서 직접 해 주세요.', '올리기')) return;
+  try { YT[file] = await api('/api/youtube', { action: 'upload', file, name }); } catch (e) { alert(e.message); }
+  ytLoad(file, name);
+}
+async function openFolder(file) { try { await api('/api/open', { file }); } catch (e) { alert(e.message); } }
+async function makeBlind(name, base) {
+  if (!await confirmBox('블라인드 사본을 만들까요?', `두 조건 최신 영상을 영상\\블라인드\\${base}_A.mp4, _B.mp4 로 복사해요 (A·B 무작위).`, '만들기')) return;
+  try { await api('/api/run', { name, step: '블라인드' }); await loadState(); } catch (e) { alert(e.message); }
+}
+
+// ── 영상 목록 (실행 기록에 있는 영상만) ───────────────────
+let LIST = [];
+async function renderVideos() {
+  const R = await api('/api/runs');
+  const seen = new Set(); LIST = [];
+  for (const r of R.runs) {                                        // 최신 실행 먼저, 같은 영상 파일은 한 번만
+    if (!r.영상_파일 || seen.has(r.영상_파일)) continue; seen.add(r.영상_파일); LIST.push(r);
+  }
+  if (!S.sel || !LIST.find(x => x.영상_파일 === S.sel)) S.sel = LIST.length ? LIST[0].영상_파일 : null;
+  const cur = LIST.find(x => x.영상_파일 === S.sel);
+  if (cur && (!S.det || S.det.name !== cur.영상)) { try { S.det = await api('/api/project?name=' + encodeURIComponent(cur.영상)); } catch (e) { S.det = null; } }
+  const dots = r => { const st = r.단계 || {}; return stepsOf(r).map((_, k) => k + 1).map(n => `<i class="${!isFix(r) && r.조건 === 'all_llm' && (n === 4 || n === 5) ? 's' : st[n] && st[n].끝 ? 'd' : ''}"></i>`).join('') + (isFix(r) ? ' <span class="hint">수정</span>' : ''); };
+  const badge = r => r.상태 === '완료' ? '<span class="okb">완료</span>' : r.렌더 === '실패' ? '<span class="ngb">실패</span>' : `<span class="wtb">${esc(r.상태)}</span>`;
+  const list = `<div><div class="hint vcount">실행 기록에 있는 영상 ${LIST.length}개</div>
+    ${LIST.map(r => `<div class="li ${r.영상_파일 === S.sel ? 'on' : ''}" onclick="selVideo('${esc(r.영상_파일)}')">
+      <img loading="lazy" alt="" src="/api/thumb?file=${encodeURIComponent(r.영상_파일)}&r=${r.id}">
+      <div style="min-width:0"><b>${esc(r.영상_파일.split('/').pop().replace('.mp4', ''))}</b><div class="hint">${esc(r.기사_제목 || '')}</div>
+      <div class="dots">${dots(r)}${badge(r)}</div></div></div>`).join('') || '<div class="hint" style="padding:8px">아직 없어요. 새 영상 만들기에서 영상을 만들면 여기에 쌓여요.</div>'}</div>`;
+  $('#view').innerHTML = `<div class="colsL">${list}<div>${cur && S.det ? detailHtml(cur, S.det) : cur ? '<div class="card hint">이 영상의 작업 파일을 찾지 못했어요.</div>' : ''}</div></div>`;
+}
+async function selVideo(file) { S.sel = file; S.det = null; location.hash = 'videos/' + encodeURIComponent(file); await renderVideos(); }
+function detailHtml(r, p) {
+  const plan = p.plan, typ = (plan && plan.type) || r.유형;
+  return `<div class="card"><div class="row" style="align-items:flex-start;flex-wrap:nowrap;gap:20px">
+      <div class="pv" style="flex:none;width:180px"><video src="${fileUrl(r.영상_파일)}" controls playsinline preload="metadata"></video></div>
+      <div style="min-width:0;flex:1"><div class="tit">${plan && plan.intro ? `${esc(plan.intro[0])}<span class="y">${esc(plan.intro[1])}</span>` : esc(r.기사_제목 || p.name)}</div>
+        ${plan && plan.intro && r.기사_제목 ? `<div class="hint" style="margin:-4px 0 8px">${esc(r.기사_제목)}</div>` : ''}
+        <div style="margin-bottom:6px">${typ && typ !== '자동' ? `<span class="tag">${esc(typ)}</span>` : ''}<span class="hint">${condName(r.조건)}${r.영상_길이 ? ` · ${r.영상_길이}초` : ''} · 크레딧 ${r.크레딧 ?? 0}${r.규칙_버전 && r.규칙_버전.length ? ' · ' + esc(r.규칙_버전[r.규칙_버전.length - 1]) : ''}
+          ${(r.기사_링크 || [])[0] ? ` · <a href="${esc(r.기사_링크[0])}" target="_blank" rel="noopener">기사 보기</a>` : ''}</span></div>
+        <div class="hint">${esc(r.영상_파일.split('/').pop())} · ${esc(r.시작.slice(0, 16).replace('T', ' '))}</div>
+        <div class="row" style="margin-top:10px"><button class="btn" onclick="openFolder('${esc(r.영상_파일)}')">영상 폴더 열기</button></div>
+      </div></div>
+      <div style="margin-top:18px">${stepsHtml(stepState(r, plan, busy() && S.job.name === p.name && r.id === (p.run || {}).id), stepsOf(r))}${isFix(r) ? fixDetail(r, false) : ''}</div></div>
+    ${evalCard(r, p)}${feedbackCard(p)}${subsCard(p, false)}${voiceCard(p)}`;
+}
+
+// 평가 기록 (교수님 피드백: 사용 가능 영상 따로 세기, 사람 수정 전/후, 사람 작업 시간, 원문 대조 사실성 — 두 조건 같은 방식)
+const USABLE = ['화면 잘림·겹침 없음', '숫자 발음 맞음', '자막·음성 동기 맞음', '사실 오류 없음'];
+const EVV = ['맞음', '틀림', '근거없음', '의도된과장', '해당없음'];
+function evalCard(r, p) {
+  const e = (p.eval || {})[r.영상_파일] || {}, ck = e.체크 || {}, fc = e.사실성 || {}, cl = p.claims || [];
+  const done = cl.filter(c => fc[c.id]).length, auto = r.화면검사 ? `화면 검사(자동) 오류 ${r.화면검사[0]} · 주의 ${r.화면검사[1]}` : '화면 검사 기록 없음';
+  const cnt = EVV.map(v => [v, Object.values(fc).filter(x => x === v).length]).filter(([, n]) => n).map(([v, n]) => `${v} ${n}`).join(' · ');
+  return `<div class="card"><h2>평가 기록 ${tip('이 영상 파일 하나에 대한 사람 평가예요. 두 조건 모두 같은 방식으로 적어요.\n수정 전 = AI 가 처음 만든 영상 (자동 제작 품질), 수정 후 = 사람이 고친 뒤 영상 (실무 품질).\n체크 4개가 모두 맞아야 사용 가능으로 세요. 사실성은 기사 원문과 대조해 고르세요.')}
+      ${e.저장 ? `<span class="hint">· 저장 ${esc(e.저장.slice(5, 16).replace('T', ' '))} · ${e.사용_가능 ? '<b style="color:var(--yellow)">사용 가능</b>' : '사용 불가'}</span>` : ''}</h2>
+    <div class="row" style="gap:16px">
+      <label class="hint">단계 <select id="evStage" style="padding:4px 8px" aria-label="평가 단계">${['수정 전', '수정 후'].map(s => `<option ${e.단계 === s ? 'selected' : ''}>${s}</option>`).join('')}</select></label>
+      <label class="hint">사람 작업 시간(분) <input id="evMin" type="number" min="0" step="0.5" class="in" style="max-width:90px;padding:6px 8px" value="${e.사람_작업_분 ?? ''}" aria-label="사람 작업 시간(분)"></label>
+      <span class="hint">${auto}</span></div>
+    <div class="row" style="gap:14px;margin-top:10px">${USABLE.map((u, i) => `<label class="hint"><input type="checkbox" id="evC${i}" ${ck[u] ? 'checked' : ''}> ${u}</label>`).join('')}</div>
+    <input id="evMemo" class="in" style="margin-top:10px" placeholder="메모 (사용 불가 이유 등)" value="${esc(e.메모 || '')}" aria-label="평가 메모">
+    ${cl.length ? `<details style="margin-top:12px"><summary class="hint">사실성 검수 — 기사 원문과 대조 (${done}/${cl.length} 판정${cnt ? ' · ' + cnt : ''})</summary>
+      <table class="tb" style="margin-top:8px"><tbody>${cl.map(c => `<tr><td class="hint" style="white-space:nowrap">${c.장면}장면 ${esc(c.종류)}</td><td>${esc(c.글)}</td>
+        <td><select data-fc="${esc(c.id)}" data-txt="${esc(c.글)}" style="padding:4px 6px" aria-label="${esc(c.id)} 판정"><option value="">-</option>${EVV.map(v => `<option ${fc[c.id] === v ? 'selected' : ''}>${v}</option>`).join('')}</select></td></tr>`).join('')}</tbody></table></details>` : ''}
+    <div class="foot"><button class="go" onclick="saveEval('${esc(p.name)}', '${esc(r.영상_파일)}')">평가 저장</button></div></div>`;
+}
+async function saveEval(name, file) {
+  const 체크 = {}; USABLE.forEach((u, i) => { 체크[u] = $('#evC' + i).checked; });
+  const 사실성 = {}, 사실성_글 = {};
+  document.querySelectorAll('select[data-fc]').forEach(s => { if (s.value) { 사실성[s.dataset.fc] = s.value; 사실성_글[s.dataset.fc] = s.dataset.txt; } });
+  const data = { 단계: $('#evStage').value, 사람_작업_분: $('#evMin').value, 메모: $('#evMemo').value, 체크, 사실성, 사실성_글 };
+  try { await api('/api/eval', { name, file, data }); S.det = null; await renderVideos(); } catch (e) { alert(e.message); }
+}
+
+// 수정사항 남기기 → (선택적 LLM) 규칙 제안 → 충돌 검사 → 학습 규칙 등록
+function feedbackCard(p) {
+  const plan = p.plan; if (!(plan && plan.has_screen)) return '';
+  const fb = p.feedback || [], wait = fb.filter(x => x.status === '대기').length, all = plan.condition === 'all_llm';
+  let h = `<div class="card"><h2>수정사항 남기기 ${tip(all ? '고칠 점을 남기면 이번 영상을 고쳐요. 전부 LLM 은 규칙 문서 없이 고치고, 학습 규칙은 만들지 않아요.'
+      : '쌓아 둔 수정사항을 한꺼번에 반영해요. 다음 영상에도 쓸 만한 것은 규칙으로 제안하고, 확정 규칙과 충돌 검사를 한 뒤 등록할지 물어봐요.')}</h2>
+    <div class="row" style="flex-wrap:nowrap"><select id="fbScene" class="in" style="max-width:110px;padding:10px" aria-label="장면"><option value="0">전체</option>${plan.scenes.map((_, i) => `<option value="${i + 1}">장면 ${i + 1}</option>`).join('')}</select>
+      <input id="fbText" class="in" placeholder="고칠 점을 적고 Enter" onkeydown="if(event.key==='Enter')addFb('${esc(p.name)}')" aria-label="수정사항"><button class="btn" onclick="addFb('${esc(p.name)}')">남기기</button></div>`;
+  if (fb.length) h += `<div style="margin-top:10px">${fb.slice().reverse().map(x => `<div class="item"><div class="row" style="justify-content:space-between;gap:8px">
+      <span><span class="hint">${x.scene ? '장면 ' + x.scene : '전체'}</span> ${esc(x.text)}</span>
+      <span>${x.status === '대기' ? `<span class="scope wait">대기</span> <button class="lnk" onclick="delFb('${esc(p.name)}', '${esc(x.id)}')">지우기</button>` : `${x.result && x.result !== '반영' ? `<span class="fx ${(FIX_MARK[x.result] || [])[1] || ''}">${esc(x.result)}</span> ` : ''}<span class="scope ${x.scope === '규칙으로' ? 'rule' : ''}">${esc(x.scope || '반영됨')}</span>`}</span></div>
+      ${x.how ? `<div class="q">→ ${esc(x.how)}</div>` : ''}</div>`).join('')}</div>`;
+  h += `<div class="foot"><button class="lnk" onclick="remake('${esc(p.name)}', ${p.voice && p.voice.state === '같음'}, ${p.voice ? p.voice.credits : 0})" ${busy() ? 'disabled' : ''}>영상 다시 만들기</button>
+    <button class="go" ${wait && !busy() ? '' : 'disabled'} onclick="runFix('${esc(p.name)}', ${wait}, ${all})">수정 반영하기${wait ? ` (${wait})` : ''}</button></div>`;
+  for (const pr of (p.proposals || [])) h += propCard(pr);
+  return h + '</div>';
+}
+async function reloadAny(name) { if (S.tab === 'videos') { S.det = null; await renderVideos(); } else await reloadProject(); }
+async function addFb(name) {
+  const text = $('#fbText').value.trim(); if (!text) return;
+  try { await api('/api/feedback', { name, scene: +$('#fbScene').value, text }); await reloadAny(name); setTimeout(() => $('#fbText') && $('#fbText').focus(), 0); } catch (e) { alert(e.message); }
+}
+async function delFb(name, id) { await api('/api/feedback', { name, id, action: 'delete' }).catch(e => alert(e.message)); await reloadAny(name); }
+async function runFix(name, n, all) {
+  if (!await confirmBox('수정사항을 반영할까요?', `대기 중인 ${n}개를 오퍼스가 읽고 설계를 고친 뒤, 이어서 영상까지 다시 만들어요 (새 버전 v+1).\n낭독문이 바뀌면 음성도 다시 만들어 크레딧을 써요.\n지금 엔진으로 못 하는 요청은 '못 함'으로 표시돼요.\n` + (all ? '전부 LLM 조건이라 규칙 제안은 하지 않아요.\n' : '다음 영상에도 쓸 만한 것은 규칙으로 제안해요 (확정 규칙과 충돌 검사 뒤 등록은 직접).\n') + '지금 설계는 설계\\_이전 에 보관돼요.', '반영하기')) return;
+  try { await api('/api/run', { name, step: '수정' }); await loadState(); await openProject(name); } catch (e) { alert(e.message); }   // 새 영상 만들기 화면에서 단계 진행을 본다
+}
+async function remake(name, same, credits) {
+  if (!await confirmBox('영상을 다시 만들까요?', same ? '음성은 그대로 쓰고 화면만 다시 렌더해요 (크레딧 없음).' : `낭독문이 바뀌어 음성을 다시 만들어요 (약 ${credits}크레딧).`, '다시 만들기')) return;
+  try { await api('/api/run', { name, step: '다시' }); await loadState(); await reloadAny(name); } catch (e) { alert(e.message); }
+}
+
+// ── 진행 로그 ──────────────────────────────────────────
+function paintLog() {
+  const pre = $('#logpre'); if (!pre || !S.job) return;
+  const lines = S.job.lines || [], draws = lines.filter(l => /그리는 중 \d+\/\d+ 프레임/.test(l)), lastDraw = draws[draws.length - 1];
+  pre.innerHTML = lines.filter(l => !/그리는 중 \d+\/\d+ 프레임/.test(l) || l === lastDraw).map(l => {
+    const c = l.startsWith('$ ') ? 'cmd' : /✘|오류|Error|Traceback|없어요|멈/.test(l) && !/오류 0개/.test(l) ? 'err' : /✔|완성|저장|^\[진행\]/.test(l) ? 'okl' : '';
+    return `<span class="${c}">${esc(l)}</span>`;
+  }).join('\n');
+  const box = $('#log'); box.scrollTop = box.scrollHeight;
+}
+let lastProj = 0;
+async function pollJob() {
+  const j = await api('/api/job?since=' + S.since).catch(() => null);
+  if (!j) return setTimeout(pollJob, 1500);
+  if (!S.job || S.job.id !== j.id) S.job = { lines: [] };
+  Object.assign(S.job, { id: j.id, name: j.name, title: j.title, running: j.running, code: j.code });
+  S.job.lines.push(...j.lines); S.since = j.total;
+  if (S.tab === 'make' && S.cur === j.name) {
+    if (!j.running || Date.now() - lastProj > 2500) { lastProj = Date.now(); await reloadProject(); } else paintLog();
+  }
+  if (j.running) setTimeout(pollJob, 1000);
+  else { await loadState(); if (S.tab === 'rules') go('rules', true); else if (S.tab === 'videos') { S.det = null; renderVideos(); } else if (S.cur === j.name) { S.draft = null; await reloadProject(); } }
+}
+
+// ── 실행 기록 ──────────────────────────────────────────
+async function renderRuns() {
+  const R = await api('/api/runs');
+  const cell = r => { const st = r.단계 || {}; return [1, 2, 3, 4, 5, 6, 7].map(i => st[i] ? dur(st[i].초) || '0초' : '-').join(' / '); };
+  const pair = a => a ? `${a[0]} / ${a[1]}` : '-';
+  const v = r => { const x = r.팩트체크_판정 || {}; return Object.entries(VSHORT).filter(([k]) => x[k]).map(([k, a]) => `${a}${x[k]}`).join(' ') || '-'; };
+  $('#view').innerHTML = `<div class="card"><h2>실행 기록 <span class="hint">· 실행마다 한 줄 · 줄을 누르면 작업 화면</span> ${tip('팩트체크 v2: 맞·약·없·틀·해·과 = 맞음·근거약함·근거없음·틀림·해당없음·의도된과장(도입 큰 제목, 허용). 기사 링크·단계별 시작 시각은 CSV 에 있어요.')}
+      <span class="sp"></span><a href="/api/runs.csv"><button class="btn">CSV</button></a></h2>
+    ${R.runs.length ? `<div class="scroll"><table class="lg"><tr><th>#</th><th>시각</th><th>영상</th><th>조건</th><th>유형</th><th>모드</th><th>사람확인</th><th>상태</th><th>렌더</th><th>스키마 재요청</th>
+      <th>단계별 시간 (①~⑦)</th><th>총 시간</th><th>크레딧</th><th>API 호출·토큰·비용</th><th>오류/주의 초기→최종</th><th>팩트체크</th><th>수정(자동/사람)</th><th>영상 길이</th><th>영상 파일</th><th>규칙 버전</th><th>비고</th></tr>
+      ${R.runs.map(r => `<tr style="cursor:pointer" onclick="openProject('${esc(r.영상)}')"><td>${r.id}</td><td>${esc(r.시작.slice(5, 16).replace('T', ' '))}</td><td>${esc(r.영상)}</td>
+        <td>${condName(r.조건)}</td><td>${esc(r.유형)}</td><td>${r.모드 === 'mock' ? '<span class="tag w">mock</span>' : 'API'}</td><td>${r.사람확인 ? 'ON' : 'OFF'}</td><td>${esc(r.상태)}</td>
+        <td>${r.렌더 === '성공' ? '<span class="tag o">성공</span>' : r.렌더 === '실패' ? '<span class="tag e">실패</span>' : '-'}</td><td>${r.스키마_재요청 ?? 0}</td><td>${cell(r)}</td><td>${dur(r.총_초) || '-'}</td>
+        <td>${r.크레딧 ?? 0}</td><td>${r.API_호출 ?? '-'}회${r.실패_호출 ? ` (실패 ${r.실패_호출})` : ''} ·${(r.토큰 ?? 0).toLocaleString()} · $${r.비용_달러 ?? 0}</td><td>${pair(r.규칙_초기)} → ${pair(r.규칙_최종)}</td><td>${v(r)}</td>
+        <td>${r.자동_수정 ?? 0} / ${r.사람_수정 ?? 0}</td><td>${r.영상_길이 ? r.영상_길이 + '초' : '-'}</td><td>${esc(r.영상_파일 || '-')}</td><td>${esc((r.규칙_버전 || []).join(' → ') || '-')}</td><td>${esc(r.비고 || '')}</td></tr>`).join('')}</table></div>`
+      : '<div class="hint">아직 없어요.</div>'}</div>`;
+}
+
+// ── 학습 규칙 (+ 후킹 레퍼런스) ─────────────────────────
+const subTabs = () => `<div class="row" style="margin-bottom:12px"><button class="btn ${S.sub === 'rules' ? 'on' : ''}" onclick="S.sub='rules';renderRules()">학습 규칙</button>
+  <button class="btn ${S.sub === 'refs' ? 'on' : ''}" onclick="S.sub='refs';renderRefs()">후킹 레퍼런스</button></div>`;
+function propCard(r) {
+  const R = S.R || {}, cf = r.conflict, stale = cf && cf.style !== R.style, fz = !!R.frozen;
+  let c = '';
+  if (r.status === '대기') {
+    if (!cf || stale) c = `<div class="hint" style="margin-top:6px"><span class="tag w">검사 전</span>${stale ? '충돌 검사 뒤에 스타일 규칙이 바뀌었어요' : '등록 전에 확정 규칙과 충돌 검사를 해요'}</div>`;
+    else if (cf.verdict === '없음') c = `<div class="hint" style="margin-top:6px"><span class="tag o">충돌 없음</span>${esc(cf.summary || '')}</div>`;
+    else c = `<div class="alert ${cf.verdict === '부딪힘' ? 'err' : 'warn'}" style="margin-top:8px;margin-bottom:0"><div class="hint">확정 규칙과 ${esc(cf.verdict)} · ${esc(cf.summary || '')}</div>
+      ${cf.conflicts.map(x => `<div class="item"><span class="tag ${x.level === '부딪힘' ? 'e' : 'w'}">${esc(x.level)}</span>${esc(x.section)}<div class="q">확정 규칙: “${esc(x.quote)}”</div><div class="q">${esc(x.why)}</div></div>`).join('')}</div>`;
+  }
+  const canApprove = cf && !stale && !fz && !busy();
+  return `<div class="prop"><div class="hint">제안 ${esc(r.id)} · ${esc(r.applies_to)} · ${esc(r.kind)} · ‘${esc(r.video)}’: ${esc((r.feedback || []).join(' / '))}</div>
+    <div class="t">${esc(r.text)}</div>${r.knobs && r.knobs.length ? `<div class="hint">화면값: ${r.knobs.map(k => `${esc(k.key)} → ${k.value}`).join(', ')}</div>` : ''}${c}
+    ${r.status === '대기' ? `<div class="foot" style="margin-top:10px"><button class="lnk" onclick="ruleAct('${esc(r.id)}','reject')">등록 안 함</button><div class="row">
+      <button class="btn" onclick="ruleAct('${esc(r.id)}','conflict')" ${busy() ? 'disabled' : ''}>${cf && !stale ? '충돌 다시 검사' : '충돌 검사'}</button>
+      <button class="go" onclick="ruleAct('${esc(r.id)}','approve', ${cf && cf.verdict !== '없음' ? `'${esc(cf.verdict)}'` : 'null'})" ${canApprove ? '' : 'disabled'}>${cf && !stale && cf.verdict !== '없음' ? '알고 등록' : '규칙으로 등록'}</button></div></div>`
+      : `<div class="hint" style="margin-top:4px">${esc(r.status)}${r.version ? ` (v${r.version})` : ''}</div>`}</div>`;
+}
+async function renderRules() {
+  S.sub = 'rules'; const R = S.R = await api('/api/rules');
+  const wait = R.proposals.filter(r => r.status === '대기'), done = R.proposals.filter(r => r.status !== '대기'), fz = R.frozen;
+  $('#view').innerHTML = subTabs() + `<div class="card"><h2>규칙 버전 ${tip('실행 기록에 영상마다 이 버전이 남아요. 동결 중에는 학습 규칙과 후킹 레퍼런스를 바꿀 수 없어요 (두 조건 비교 중에는 동결).')}</h2>
+      <div class="row"><span class="hint">학습 규칙 <b>v${R.version}</b></span><span class="hint">후킹 레퍼런스 <b>v${R.refs_version}</b></span><span class="hint">스타일 규칙 <b>${esc(R.style)}</b></span><span class="sp"></span>
+        ${fz ? `<span class="tag">동결 중</span><span class="hint">${esc(fz.time.slice(0, 16).replace('T', ' '))}${fz.reason ? ' · ' + esc(fz.reason) : ''}</span><button class="btn" onclick="freezeAct(false)">동결 풀기</button>`
+          : `<input id="fzReason" class="in" style="width:180px;padding:7px 10px" placeholder="동결 이유 (선택)" aria-label="동결 이유"><button class="btn" onclick="freezeAct(true)">규칙 동결</button>`}</div>
+      ${R.history.length ? `<details style="margin-top:10px"><summary>버전 이력 (${R.history.length})</summary><table class="lg" style="margin-top:6px">${R.history.map(h => `<tr><td>v${h.version}</td><td class="hint">${esc(h.time.slice(0, 16).replace('T', ' '))}</td><td>${esc(h.action)}</td><td>${esc(h.rule)}</td><td style="white-space:normal">${esc(h.text)}</td></tr>`).join('')}</table></details>` : ''}</div>
+    <div class="card"><h2>등록을 기다리는 제안 <span class="hint">· ${wait.length}개</span> ${tip('영상 목록에서 수정사항을 남기고 “수정 반영하기”를 누르면 제안이 생겨요. 등록 전에 스타일 규칙의 [확정] 부분과 충돌 검사를 해요.')}</h2>
+      ${wait.map(propCard).join('') || '<div class="hint">없어요.</div>'}</div>
+    <div class="card"><h2>등록된 규칙 <span class="hint">· ${R.learned.length}개</span> ${tip('글쓰기 규칙은 문서\\학습_규칙.md 에 들어가 AI 가 스타일 규칙 다음에 읽어요 (확정 규칙이 먼저). 화면값 규칙은 아이콘·글자 크기에 바로 적용돼요.')}</h2>
+      ${R.learned.length ? `<div class="scroll"><table class="lg"><tr><th>규칙</th><th>범위</th><th>종류</th><th>충돌 검사</th><th>출처</th><th></th></tr>${R.learned.map(r => `<tr><td style="white-space:normal"><b>${esc(r.id)}</b> ${esc(r.text)}
+        ${r.knobs && r.knobs.length ? `<div class="hint">${r.knobs.map(k => `${esc(k.key)}=${k.value}`).join(', ')}</div>` : ''}</td><td>${esc(r.applies_to)}</td><td>${esc(r.kind)}</td><td>${esc(r.conflict || '-')}</td>
+        <td class="hint">${esc(r.date)} ${esc(r.video)}</td><td><button class="lnk" onclick="ruleAct('${esc(r.id)}','remove')" ${fz ? 'disabled' : ''}>빼기</button></td></tr>`).join('')}</table></div>` : '<div class="hint">아직 없어요.</div>'}</div>
+    <details class="card"><summary>화면값 (지금 적용 중)</summary><div class="scroll" style="margin-top:8px"><table class="lg"><tr><th>값</th><th>지금</th><th>처음</th><th>설명</th></tr>
+      ${R.knobs.map(k => `<tr><td><code>${esc(k.key)}</code></td><td><b style="${k.value !== k.default ? 'color:var(--yellow)' : ''}">${k.value}</b></td><td class="hint">${k.default}</td><td>${esc(k.desc)}</td></tr>`).join('')}</table></div></details>
+    ${done.length ? `<details class="card"><summary>정한 제안 기록 (${done.length})</summary><table class="lg" style="margin-top:8px">${done.slice().reverse().map(r => `<tr><td class="hint">${esc(r.id)}</td><td style="white-space:normal">${esc(r.text)}</td><td>${esc(r.status)}</td></tr>`).join('')}</table></details>` : ''}`;
+}
+async function ruleAct(id, action, conflict) {
+  const msg = { approve: conflict ? [`확정 규칙과 ${conflict} — 그래도 등록할까요?`, '표시된 확정 규칙과 부딪힐 수 있어요. 알고 등록하면 기록에 “알고 등록”으로 남아요.', '알고 등록']
+      : ['규칙으로 등록할까요?', `규칙 버전이 v${S.R ? S.R.version + 1 : '?'} 로 올라가요. 다음 영상부터 적용돼요.`, '등록'],
+    reject: ['등록하지 않을까요?', '이 제안은 기록만 남기고 규칙으로 쓰지 않아요.', '등록 안 함'],
+    remove: ['이 규칙을 뺄까요?', `규칙 버전이 v${S.R ? S.R.version + 1 : '?'} 로 올라가요. 화면값도 남은 규칙 기준으로 되돌려요.`, '빼기'],
+    conflict: ['충돌 검사를 할까요?', '소넷이 이 제안을 스타일 규칙의 [확정] 부분과 대조해요 (AI 호출 1번).', '검사'] }[action];
+  if (!await confirmBox(...msg)) return;
+  try { await api('/api/rules', { id, action, force: !!conflict }); if (action === 'conflict') { await loadState(); return; } } catch (e) { return alert(e.message); }
+  await loadState(); if (S.tab === 'rules') renderRules(); else reloadAny();
+}
+async function freezeAct(on) {
+  if (on && !await confirmBox('규칙을 동결할까요?', `학습 규칙 v${S.R.version} · 후킹 레퍼런스 v${S.R.refs_version} · 스타일 ${S.R.style} 로 고정해요.`, '동결')) return;
+  if (!on && !await confirmBox('동결을 풀까요?', '비교가 끝났을 때만 풀어 주세요.', '동결 풀기')) return;
+  try { await api('/api/rules', on ? { action: 'freeze', reason: ($('#fzReason') || {}).value || '' } : { action: 'unfreeze' }); } catch (e) { return alert(e.message); }
+  await loadState(); renderRules();
+}
+let refEdit = null;
+async function renderRefs() {
+  S.sub = 'refs'; const R = await api('/api/refs'), fz = R.frozen, e = refEdit ? R.items.find(i => i.id === refEdit) : null;
+  const opt = (arr, cur, desc) => arr.map(k => `<option value="${esc(k)}" ${k === cur ? 'selected' : ''}>${esc(desc ? desc[k] : k)}</option>`).join('');
+  $('#view').innerHTML = subTabs() + `<div class="card"><h2>${e ? `레퍼런스 ${esc(e.id)} 고치기` : '후킹 레퍼런스 넣기'} <span class="hint">· 잘된 시사·뉴스 쇼츠 도입 멘트</span>
+      ${tip('선택적 LLM 으로 설계할 때 비슷한 분야를 먼저, 유형이 고루 섞이게 최대 6개를 골라 예시로 넣어요 (표현 복사 금지, 방식만 참고). 전부 LLM 에는 주지 않아요. 바꿀 때마다 레퍼런스 버전이 올라가요.')}</h2>
+      ${fz ? '<div class="hint" style="margin-bottom:8px"><span class="tag">동결 중</span>학습 규칙에서 동결을 풀어야 바꿀 수 있어요</div>' : ''}
+      <textarea id="rfText" class="in" rows="2" placeholder="멘트를 붙여 넣으세요" aria-label="멘트" ${fz ? 'disabled' : ''}>${esc(e ? e.멘트 : '')}</textarea>
+      <div class="set" style="margin-top:12px">
+        <label>유형<select id="rfKind" ${fz ? 'disabled' : ''}>${opt(R.kinds, e ? e.유형 : '질문', R.kind_desc)}</select></label>
+        <label>주제 분야<input id="rfField" list="rfFields" value="${esc(e ? e.분야 : '')}" placeholder="예: 경제" ${fz ? 'disabled' : ''}><datalist id="rfFields">${R.fields.map(f => `<option value="${esc(f)}">`).join('')}</datalist></label>
+        <label>출처 링크 (선택)<input id="rfLink" value="${esc(e ? e.링크 : '')}" placeholder="https://..." ${fz ? 'disabled' : ''}></label>
+        <label>메모 (선택)<input id="rfMemo" value="${esc(e ? e.메모 : '')}" placeholder="왜 좋았나, 조회수 등" ${fz ? 'disabled' : ''}></label></div>
+      <div class="foot"><span class="hint">지금 v${R.version}${e ? ' · <button class="lnk" onclick="refEdit=null;renderRefs()">그만 고치기</button>' : ''}</span>
+        <button class="go" onclick="saveRef()" ${fz ? 'disabled' : ''}>${e ? '고친 것 저장' : '저장'}</button></div></div>
+    <div class="card"><h2>레퍼런스 목록 <span class="hint">· ${R.items.length}개</span></h2>
+      ${R.items.length ? `<div class="scroll"><table class="lg"><tr><th>#</th><th>멘트</th><th>유형</th><th>분야</th><th>메모</th><th>날짜</th><th></th></tr>${R.items.map(i => `<tr><td class="hint">${esc(i.id)}</td>
+        <td style="white-space:normal;min-width:180px">${esc(i.멘트)}${i.링크 ? ` <a href="${esc(i.링크)}" target="_blank" rel="noopener" class="hint">출처</a>` : ''}</td><td>${esc(R.kind_desc[i.유형] || i.유형)}</td><td>${esc(i.분야)}</td>
+        <td class="hint" style="white-space:normal">${esc(i.메모)}</td><td class="hint">${esc(i.날짜)}</td>
+        <td><button class="lnk" onclick="refEdit='${esc(i.id)}';renderRefs()" ${fz ? 'disabled' : ''}>수정</button> <button class="lnk" onclick="delRef('${esc(i.id)}')" ${fz ? 'disabled' : ''}>삭제</button></td></tr>`).join('')}</table></div>`
+        : '<div class="hint">아직 없어요.</div>'}
+      ${R.history.length ? `<details style="margin-top:10px"><summary>버전 이력 (${R.history.length})</summary><table class="lg" style="margin-top:6px">${R.history.map(h => `<tr><td>v${h.version}</td><td class="hint">${esc(h.time.slice(0, 16).replace('T', ' '))}</td><td>${esc(h.action)}</td><td>${esc(h.id)}</td><td style="white-space:normal">${esc(h.멘트)}</td></tr>`).join('')}</table></details>` : ''}</div>`;
+}
+async function saveRef() {
+  const b = { 멘트: $('#rfText').value, 유형: $('#rfKind').value, 분야: $('#rfField').value, 링크: $('#rfLink').value, 메모: $('#rfMemo').value };
+  try { await api('/api/refs', refEdit ? { ...b, action: 'update', id: refEdit } : { ...b, action: 'add' }); refEdit = null; renderRefs(); } catch (e) { alert(e.message); }
+}
+async function delRef(id) {
+  if (!await confirmBox(`레퍼런스 ${id} 를 지울까요?`, '레퍼런스 버전이 올라가요. 지운 것은 버전 스냅숏에 남아요.', '삭제')) return;
+  try { await api('/api/refs', { action: 'delete', id }); if (refEdit === id) refEdit = null; renderRefs(); } catch (e) { alert(e.message); }
+}
+
+// ── 설정 ──────────────────────────────────────────────
+function renderSettings() {
+  const m = modeNow();
+  $('#view').innerHTML = `<div class="card"><h2>키 ${tip('입력한 키는 내 PC 의 tts_tool\\.env 에만 저장해요. 화면·로그·실행 기록에는 보이지 않아요. 비워 두면 지금 키를 그대로 둬요.')}</h2>
+      <div class="set"><label>AI 키 (대본·팩트체크)<input id="kAi" type="password" autocomplete="off" placeholder="${S.st.api_key ? '저장됨 ••••••••' : '없음'}"></label>
+        <label>음성 키 (타입캐스트)<input id="kVoice" type="password" autocomplete="off" placeholder="${S.st.voice_key ? '저장됨 ••••••••' : '없음'}"></label></div>
+      <div class="foot"><span class="hint">AI 키 ${S.st.api_key ? '있음' : '없음'} · 음성 키 ${S.st.voice_key ? '있음' : '없음'}</span><button class="go" onclick="saveKeys()">저장</button></div></div>
+    <div class="card"><h2>AI 모드</h2>
+      <div class="chips">${[['api', 'API (크레딧 사용)'], ['mock', '구독 (Claude Code 가 대답)']].map(([k, l]) => `<button class="chip ${modeNow() === k ? 'on' : ''}" onclick="setMode('${k}')">${l}</button>`).join('')}</div>
+      <div class="hint" style="margin-top:8px;line-height:1.7">${modeNow() === 'mock'
+        ? 'AI 가 대답할 차례마다 멈추고 요청 파일을 남겨요 (진행 화면에 “AI 대답을 기다리는 중”). Claude Code 에게 <b>“[영상 이름] 요청에 대답해 줘”</b> 라고 말하고, 대답이 끝나면 같은 버튼을 다시 누르세요. API 크레딧은 쓰지 않아요 (음성 = 타입캐스트 크레딧은 그대로 써요). 실행 기록에는 mock 으로 남아요. 추천 뉴스는 API 가 필요해요.'
+        : '대본·화면·팩트체크를 API 로 바로 호출해요. 호출 비용·토큰은 실행 기록에 남아요.'}</div></div>
+    <div class="card" id="ytSet"><h2>유튜브 업로드</h2><span class="hint">확인 중…</span></div>`;
+  ytSettings();
+}
+async function ytSettings() {
+  let y; try { y = await api('/api/youtube'); } catch (e) { return; }
+  const box = $('#ytSet'); if (!box) return;
+  const st = !y.lib ? '<span style="color:var(--red)">라이브러리 없음 — 명령창에서 python -m pip install -r requirements.txt</span>'
+    : y.connected ? `<span style="color:var(--yellow)">✔ 연결됨${y.channel ? ` · 채널 '${esc(y.channel)}'` : ''}</span>`
+    : y.auth.running ? '브라우저에서 구글 계정·채널을 허락해 주세요…' : !y.secret ? '키 파일 없음 (아래 1~4 단계 → 5 연결)' : '키 파일 있음 · 연결 전';
+  box.innerHTML = `<h2>유튜브 업로드 ${tip('완성 영상 아래 [OK · 이대로 올리기] 를 누를 때만 내 채널에 비공개로 올려요 (수정 반영 뒤에도 자동으로 올리지 않아요).\n공개 전환은 유튜브 스튜디오에서 직접.\n하루 약 6편까지 (YouTube API 할당량).')}</h2>
+    <div>${st}${y.auth.error ? `<div class="alert err" style="margin-top:8px">${esc(y.auth.error)}</div>` : ''}</div>
+    <div class="row" style="margin-top:12px"><button class="go" onclick="ytAuth()" ${!y.lib || !y.secret || y.auth.running ? 'disabled' : ''}>${y.connected ? '다시 연결 (다른 채널)' : '유튜브 연결'}</button></div>
+    ${y.connected ? '' : `<ol class="hint" style="margin:12px 0 0 18px;line-height:1.8">
+      <li><a class="lnk" href="https://console.cloud.google.com/projectcreate" target="_blank" rel="noopener">구글 클라우드 콘솔</a>에서 새 프로젝트 만들기 (이름 예: 뉴스한컷)</li>
+      <li><a class="lnk" href="https://console.cloud.google.com/apis/library/youtube.googleapis.com" target="_blank" rel="noopener">YouTube Data API v3</a> → 사용</li>
+      <li>OAuth 동의 화면: 외부 · 앱 이름 아무거나 · <b>테스트 사용자에 내 구글 계정 추가</b></li>
+      <li>사용자 인증 정보 → OAuth 클라이언트 ID → 유형 <b>데스크톱 앱</b> → JSON 다운로드 → 이름을 <b>youtube_client_secret.json</b> 으로 바꿔 <b>tts_tool</b> 폴더에 넣기</li>
+      <li>위 [유튜브 연결] → 브라우저에서 개인 채널 허락 (테스트 앱 경고가 나오면 '계속')</li>
+      <li>(권장) 잘 되면 OAuth 동의 화면의 게시 상태를 <b>프로덕션</b>으로 — '테스트' 상태로 두면 7일마다 다시 연결해야 해요</li></ol>`}`;
+  if (y.auth.running) setTimeout(ytSettings, 2000);
+}
+async function ytAuth() { try { await api('/api/youtube', { action: 'auth' }); } catch (e) { alert(e.message); } ytSettings(); }
+async function setMode(mode) { try { await api('/api/mode', { mode }); await loadState(); renderSettings(); } catch (e) { alert(e.message); } }
+async function saveKeys() {
+  const ai = $('#kAi').value.trim(), voice = $('#kVoice').value.trim();
+  if (!ai && !voice) return alert('저장할 키를 넣어 주세요');
+  try { await api('/api/keys', { ai, voice }); await loadState(); renderSettings(); } catch (e) { alert(e.message); }
+}
+
+// ── 추천 뉴스 (코드/도구/추천.py: RSS → 하이쿠가 고름 → 가연님이 읽고 '이걸로 만들기') ──────────
+let REC = null, recTimer = null;
+const ago = iso => { if (!iso) return ''; const m = Math.round((Date.now() - new Date(iso).getTime()) / 60000); return m < 60 ? `${m}분 전` : m < 1440 ? `${Math.round(m / 60)}시간 전` : `${Math.round(m / 1440)}일 전`; };
+async function renderRec() {
+  if (S.tab !== 'recommend') return;
+  try { REC = await api('/api/recommend'); } catch (e) { $('#view').innerHTML = `<div class="card">${esc(e.message)}</div>`; return; }
+  const L = REC.last, items = L ? L.추천.filter(x => !x.제외) : [];
+  let h = `<div class="card"><div class="row"><h2 style="margin:0">추천 뉴스</h2><span class="sp"></span>
+      <button class="go" onclick="recRun()" ${REC.running ? 'disabled' : ''}>${REC.running ? '고르는 중…' : '오늘 추천 받기'}</button></div>
+    <div class="hint" style="margin-top:6px">언론사 RSS(연합·한경·매경·머투·한겨레·경향, 경제·사회) 최근 36시간 기사 중 하이쿠가 쇼츠로 만들 만한 기사를 골라요. 이미 만든 기사·제외한 기사는 빼요. 1번에 약 1~2센트.</div>
+    ${L ? `<div class="hint" style="margin-top:4px">${esc(L.시각.slice(5, 16).replace('T', ' '))} · 기사 ${L.모은_기사}개 중 ${L.추천.length}개 추천 · $${L.비용_달러}${L.RSS_실패.length ? ` · <span style="color:var(--red)">RSS 실패: ${esc(L.RSS_실패.join(', '))}</span>` : ''}</div>` : ''}
+    ${REC.running || REC.error ? `<pre style="margin-top:10px;max-height:160px;overflow:auto;background:var(--bg);padding:8px;border-radius:6px">${esc(REC.lines.join('\n'))}${REC.error ? '\n✘ ' + esc(REC.error) : ''}</pre>` : ''}</div>`;
+  if (!L && !REC.running) h += `<div class="card hint">아직 추천을 받은 적이 없어요. [오늘 추천 받기] 를 눌러 주세요.</div>`;
+  items.forEach((it, i) => {
+    h += `<div class="card"><div class="row" style="gap:8px"><span class="pill" style="border-color:var(--yellow);color:var(--yellow)">${esc(TYPE_LABEL[it.유형] || it.유형)}</span>
+        <span style="color:var(--yellow)">${'★'.repeat(it.점수)}<span style="opacity:.25">${'★'.repeat(5 - it.점수)}</span></span>
+        <span class="hint">${esc(it.언론사)} · ${esc(it.분야)}${it.시각 ? ' · ' + ago(it.시각) : ''}</span>${it.만듦 ? '<span class="pill">만든 기사</span>' : ''}</div>
+      <div style="font-size:17px;font-weight:800;margin:8px 0 4px">${esc(it.제목)}</div>
+      <div class="hint">왜: ${esc(it.이유)}</div>
+      <div style="margin-top:6px">후킹 초안: <b>${esc(it.후킹_초안)}</b></div>
+      <div class="row" style="margin-top:10px"><a class="btn" href="${esc(it.링크)}" target="_blank" rel="noopener">기사 읽기 ↗</a>
+        <button class="go" onclick="recUse(${L.추천.indexOf(it)})" ${busy() ? 'disabled title="다른 영상 작업 중"' : ''}>이걸로 만들기 →</button>
+        <button class="lnk" onclick="recExclude(${L.추천.indexOf(it)})">제외</button></div></div>`;
+  });
+  $('#view').innerHTML = h;
+  clearTimeout(recTimer); if (REC.running) recTimer = setTimeout(renderRec, 1500);
+}
+async function recRun() {
+  if (modeNow() === 'mock') return alert('추천 뉴스는 하이쿠 API 를 불러요 (1번에 1~2센트). 구독 모드에서는 Claude Code 에게 “오늘 추천 뉴스 골라 줘” 라고 말해 주세요.');
+  if (!S.st.api_key) return alert('API 연결이 필요해요. 오른쪽 위 ⚙ 설정에서 AI 키를 넣어 주세요.');
+  try { await api('/api/recommend', { action: 'run' }); } catch (e) { alert(e.message); }
+  renderRec();
+}
+async function recExclude(i) {
+  const it = REC.last.추천[i];
+  if (!await confirmBox('이 기사를 추천에서 뺄까요?', it.제목 + '\n\n다음 추천에도 나오지 않아요.', '제외')) return;
+  try { await api('/api/recommend', { action: 'exclude', link: it.링크 }); } catch (e) { alert(e.message); }
+  renderRec();
+}
+function recUse(i) {   // 새 영상 만들기 화면을 링크·유형·후킹 초안으로 채운다 (가연님이 고친 뒤 '영상 생성')
+  const it = REC.last.추천[i];
+  S.cur = null; S.proj = null; S.draft = null;
+  S.form = Object.assign(blankForm(), { articles: [{ link: it.링크, title: it.제목 }], name: it.이름_제안, hook: it.후킹_초안, type: it.유형 });
+  go('make');
+}
+
+// ── 시작 ──────────────────────────────────────────────
+async function route() {
+  const h = decodeURIComponent(location.hash.slice(1));
+  if (h.startsWith('make/')) return openProject(h.slice(5));
+  if (h.startsWith('videos/')) { S.sel = h.slice(7); S.det = null; return go('videos', true); }
+  if (h === 'refs') { S.sub = 'refs'; return go('rules', true); }
+  go(['videos', 'runs', 'rules', 'settings', 'recommend'].includes(h) ? h : 'make', true);
+}
+loadState().then(route);
+window.addEventListener('hashchange', () => {
+  const h = decodeURIComponent(location.hash.slice(1));
+  if (!(h === S.tab || (h.startsWith('make/') && h.slice(5) === S.cur) || (h.startsWith('videos/') && h.slice(7) === S.sel))) route();
+});
+setInterval(() => { if (!busy()) loadState().catch(() => {}); }, 8000);
+</script>
+</body>
+</html>

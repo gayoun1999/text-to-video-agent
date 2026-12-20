@@ -1,0 +1,14 @@
+{
+ "articles": [
+  {
+   "link": "https://www.mk.co.kr/news/society/12222535",
+   "title": "“베개 하나에 수억원 하겠네”…태국산 라텍스, 하나씩 배 갈랐더니 대마 500kg - 매일경제"
+  }
+ ],
+ "type": "숫자 강조",
+ "hook": "태국에서 온 라텍스 베개의 충격적인 정체",
+ "mode": "api",
+ "human": false,
+ "condition": "selective",
+ "saved": "2026-12-02T00:22:26"
+}

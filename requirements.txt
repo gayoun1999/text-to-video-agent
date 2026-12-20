@@ -1,0 +1,8 @@
+# 뉴스한컷 엔진에 필요한 파이썬 라이브러리
+# 새 컴퓨터에서: python -m pip install -r requirements.txt  →  python 코드/engine/run.py --check
+# (ffmpeg 는 파이썬 라이브러리가 아니라 따로 설치. --check 가 알려 준다)
+pillow>=12.0          # 화면 그리기 (글자·아이콘)
+numpy>=2.0            # 소리 합성, 음성 장면 분할
+anthropic>=1.15.0    # (선택) 기사 → 장면 설계 AI (plan.py). 영상 만들기만 하면 없어도 됨
+google-api-python-client>=2.0   # (선택) 유튜브 비공개 업로드 (코드/도구/유튜브.py)
+google-auth-oauthlib>=1.0       # (선택) 유튜브 계정 연결 (처음 한 번 브라우저에서 허락)

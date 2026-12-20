@@ -1,0 +1,35 @@
+{
+  "voice_id": "tc_68d4b115f0486108a7eefb37",
+  "model": "ssfm-v30",
+  "emotion_preset": "whisper",
+  "emotion_intensity": 0.8,
+  "audio_tempo": 1.1,
+  "audio_pitch": -1,
+  "target_lufs": -14,
+  "remove_silence_ms": 150,
+  "compare_voices": {
+    "이나": "tc_62686be9deec4c1bb7fd077c",
+    "세희": "tc_611c3f692fac944dff493a04",
+    "서현": "tc_69f2e455ea79fd197aa0476f"
+  },
+  "sentence_gap_ms": 0,
+  "compare_emotions": [
+    {
+      "name": "A_지금설정_normal",
+      "emotion_preset": "normal",
+      "emotion_intensity": 1.0
+    },
+    {
+      "name": "B_smart",
+      "emotion_type": "smart"
+    }
+  ],
+  "flatten_list_commas": false,
+  "list_comma_replace": "",
+  "per_script": {},
+  "type_voices": {
+    "숫자 강조": {"name": "서현", "voice_id": "tc_69f2e455ea79fd197aa0476f", "emotion_preset": "normal", "emotion_intensity": 1.0, "audio_pitch": 0},
+    "찬반": {"name": "서현", "voice_id": "tc_69f2e455ea79fd197aa0476f", "emotion_preset": "normal", "emotion_intensity": 1.0, "audio_pitch": 0},
+    "원인·결과": {"name": "강일", "voice_id": "tc_68d4b115f0486108a7eefb37", "emotion_preset": "normal", "emotion_intensity": 1.0, "audio_pitch": -1}
+  }
+}
